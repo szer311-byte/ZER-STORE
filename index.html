@@ -1,441 +1,220 @@
-<!DOCTYPE html>  <html lang="ar" dir="rtl">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<meta name="theme-color" content="#080808">  
-<title>ZER 😈 — Official Store</title>  
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">  
-<style>  
-:root {  
-  --bg:#080808;  
-  --panel:#121212;  
-  --red:#c8102e;  
-  --red2:#ed1737;  
-  --gold:#b99a55;  
-  --cream:#f2e8d5;  
-  --muted:#aaa19a;  
-}  
-*{box-sizing:border-box}  
-html{scroll-behavior:smooth}  
-body{  
- margin:0;background:var(--bg);color:var(--cream);  
- font-family:Amiri,Georgia,serif;overflow-x:hidden  
-}  
-body:before{  
- content:"";position:fixed;inset:0;z-index:-1;  
- background:  
- radial-gradient(ellipse at 80% 8%,#4b0715,transparent 36%),  
- radial-gradient(ellipse at 8% 70%,#26070c,transparent 42%),  
- linear-gradient(135deg,#080808,#10090b 55%,#080808)  
-}  
-button,a,select{font:inherit}  
-button{cursor:pointer}  
-a{color:inherit;text-decoration:none}  
-.topline{  
- height:3px;  
- background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent)  
-}  
-header{  
- position:sticky;top:0;z-index:20;  
- background:#080808ed;backdrop-filter:blur(14px);  
- border-bottom:1px solid #382027  
-}  
-.nav{  
- max-width:1200px;margin:auto;padding:12px 20px;  
- display:flex;align-items:center;justify-content:space-between;gap:16px  
-}  
-.logo{  
- font-family:UnifrakturMaguntia,serif;color:var(--gold);  
- font-size:36px;white-space:nowrap  
-}  
-.logo small{  
- font:12px Amiri;color:#e8d8b4;display:block;  
- text-align:center;letter-spacing:3px;margin-top:-8px  
-}  
-nav{display:flex;gap:22px;align-items:center;color:#ddd;font-size:17px}  
-nav a:hover{color:var(--gold)}  
-.navtools{display:flex;gap:8px;align-items:center}  
-.goldbtn,.iconbtn{  
- border:1px solid var(--gold);  
- background:linear-gradient(135deg,#3b2b12,#15100a);  
- color:#f1d99e;border-radius:5px;padding:8px 13px  
-}  
-.lang{  
- background:#171313;color:var(--cream);  
- border:1px solid var(--gold);padding:7px;border-radius:4px  
-}  
-.hero{  
- min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;  
- align-items:center;gap:30px;max-width:1200px;  
- margin:auto;padding:65px 22px  
-}  
-.eyebrow{color:var(--gold);letter-spacing:4px;font:12px Arial}  
-.hero h1{  
- font:clamp(48px,8vw,90px) UnifrakturMaguntia,serif;  
- line-height:1.05;margin:18px 0;color:#f3e8d3  
-}  
-.hero h1 span{color:var(--red2)}  
-.hero p{font-size:22px;line-height:1.8;color:#c8bdb5;max-width:590px}  
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}  
-.primary,.secondary{  
- padding:12px 24px;border-radius:4px;display:inline-block;transition:.25s  
-}  
-.primary{  
- background:linear-gradient(120deg,#a90825,#e21a37);  
- color:white;border:1px solid #ed6678  
-}  
-.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}  
-.hero-art{  
- height:420px;position:relative;border:1px solid #6b2938;  
- border-radius:4px;overflow:hidden;  
- background:linear-gradient(145deg,#250711,#080808 60%)  
-}  
-.hero-art:before{  
- content:"";position:absolute;inset:0;  
- background:linear-gradient(120deg,transparent 30%,#d10c2b55 31%,transparent 33%)  
-}  
-.hero-stamp{  
- position:absolute;inset:0;display:flex;flex-direction:column;  
- align-items:center;justify-content:center;text-align:center  
-}  
-.devil{font-size:90px}  
-.hero-stamp strong{  
- font:clamp(55px,8vw,95px) UnifrakturMaguntia;color:var(--gold)  
-}  
-.hero-stamp span{letter-spacing:7px;color:#fff;font:12px Arial}  
-.section{max-width:1200px;margin:auto;padding:65px 22px}  
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:25px}  
-.section-head h2{font:38px UnifrakturMaguntia;color:var(--gold);margin:0}  
-.section-head p{color:var(--muted);margin:0}  
-.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}  
-.category{  
- min-height:150px;padding:20px 12px;border:1px solid #522331;  
- background:linear-gradient(145deg,#241017,#0d0b0b);  
- display:flex;flex-direction:column;justify-content:end;transition:.25s  
-}  
-.category:hover{transform:translateY(-5px);border-color:var(--gold)}  
-.category b{font:25px UnifrakturMaguntia;color:var(--gold)}  
-.category span{color:#c9b9b5}  
-.season-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}  
-.season{  
- padding:24px 14px;text-align:center;border:1px solid #4b2029;  
- background:#110b0d;color:#e9d7c5  
-}  
-.season b{display:block;color:var(--red2);font-size:23px}  
-.feature-band{  
- border-block:1px solid #4b2029;  
- background:linear-gradient(90deg,#090909,#240812,#090909);  
- padding:35px 20px;text-align:center  
-}  
-.feature-band h2{font:38px UnifrakturMaguntia;color:var(--gold);margin:0 0 8px}  
-.feature-band p{margin:0;color:#c9b9b5;font-size:18px}  
-.products-note{  
- border:1px dashed #6a3944;padding:22px;text-align:center;  
- color:#c9b9b5;background:#100c0d  
-}  
-.products-note strong{color:var(--gold)}  
-footer{  
- border-top:1px solid #43212b;padding:25px;  
- text-align:center;color:#938780  
-}  
-.music-dock{  
- position:fixed;left:16px;bottom:16px;z-index:30;  
- background:#100d0d;border:1px solid var(--gold);  
- border-radius:9px;padding:10px 13px;  
- display:flex;align-items:center;gap:10px  
-}  
-.music-disc{  
- width:38px;height:38px;border-radius:50%;  
- background:radial-gradient(circle,#d7bd7a 0 10%,#741027 12% 35%,#090909 38%);  
- border:1px solid var(--gold);  
- animation:spin 5s linear infinite;animation-play-state:paused  
-}  
-.music-disc.playing{animation-play-state:running}  
-@keyframes spin{to{transform:rotate(360deg)}}  
-.music-info b{display:block;color:var(--gold);font-size:14px}  
-.music-info small{color:#aaa}  
-.music-controls{display:flex;gap:5px}  
-.music-controls button{  
- background:#211418;border:1px solid #65414a;  
- color:#f3dfb1;border-radius:4px;padding:5px 9px  
-}  
-@media(max-width:800px){  
- nav{display:none}  
- .hero{grid-template-columns:1fr;padding-top:45px}  
- .hero-art{height:280px}  
- .category-grid{grid-template-columns:repeat(2,1fr)}  
- .season-strip{grid-template-columns:repeat(2,1fr)}  
- .section{padding:45px 16px}  
- .music-dock{left:10px;bottom:10px}  
-}  
-</style>  
-</head>  
-<body>  
-<div class="topline"></div>  
-<header>  
- <div class="nav">  
-  <a class="logo" href="#">ZER 😈<small>CASA • MOROCCO</small></a>  
-  <nav>  
-   <a href="#home" data-i="home">الرئيسية</a>  
-   <a href="#lines" data-i="lines">العائلات</a>  
-   <a href="#seasons" data-i="seasons">المواسم</a>  
-   <a href="#about" data-i="about">عن ZER</a>  
-  </nav>  
-  <div class="navtools">  
-   <select class="lang" id="language" aria-label="Language">  
-    <option value="ar">العربية</option>  
-    <option value="fr">Français</option>  
-    <option value="en">English</option>  
-   </select>  
-   <button class="goldbtn" onclick="document.querySelector('#lines').scrollIntoView()">اكتشف ZER</button>  
-  </div>  
- </div>  
-</header>  
-<main>  
-<section class="hero" id="home">  
- <div>  
-  <div class="eyebrow">MOROCCAN IDENTITY • GLOBAL ATTITUDE</div>  
-  <h1><span>ZER</span> — Wear Your<br>Dark Side.</h1>  
-  <p id="heroText">أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.</p>  
-  <div class="hero-actions">  
-   <a class="primary" href="#lines" id="discover">اكتشف المجموعات</a>  
-   <a class="secondary" href="#about" id="story">قصة ZER</a>  
-  </div>  
- </div>  
- <div class="hero-art">  
-  <div class="hero-stamp">  
-   <div class="devil">😈</div>  
-   <strong>ZER</strong>  
-   <span>MADE OF ATTITUDE</span>  
-  </div>  
- </div>  
-</section>  <section class="section" id="lines">  
- <div class="section-head">  
-  <div><h2 id="linesTitle">عائلات ZER</h2><p id="linesSub">خمس هويات، روح واحدة.</p></div>  
- </div>  
- <div class="category-grid">  
-  <div class="category"><b>ZER STREETWEAR</b><span data-ar="جرأة الشارع" data-fr="Audace urbaine" data-en="Street attitude">جرأة الشارع</span></div>  
-  <div class="category"><b>ZER SPORT</b><span data-ar="حركة بلا حدود" data-fr="Mouvement sans limites" data-en="Unlimited movement">حركة بلا حدود</span></div>  
-  <div class="category"><b>ZER LUXE</b><span data-ar="فخامة التفاصيل" data-fr="Luxe des détails" data-en="Luxury in details">فخامة التفاصيل</span></div>  
-  <div class="category"><b>ZER KIDS</b><span data-ar="ستايل للصغار" data-fr="Style pour enfants" data-en="Style for kids">ستايل للصغار</span></div>  
-  <div class="category"><b>ZER ACCESSORIES</b><span data-ar="اللمسة الأخيرة" data-fr="La touche finale" data-en="The finishing touch">اللمسة الأخيرة</span></div>  
- </div>  
-</section>  <section class="section" id="seasons">  
- <div class="section-head">  
-  <div><h2 id="seasonTitle">مجموعات المواسم</h2><p id="seasonSub">تصاميم كتواكب كل فصل.</p></div>  
- </div>  
- <div class="season-strip">  
-  <div class="season"><b>01 / SPRING</b><span data-ar="الربيع" data-fr="Printemps" data-en="Spring">الربيع</span></div>  
-  <div class="season"><b>02 / SUMMER</b><span data-ar="الصيف" data-fr="Été" data-en="Summer">الصيف</span></div>  
-  <div class="season"><b>03 / AUTUMN</b><span data-ar="الخريف" data-fr="Automne" data-en="Autumn">الخريف</span></div>  
-  <div class="season"><b>04 / WINTER</b><span data-ar="الشتاء" data-fr="Hiver" data-en="Winter">الشتاء</span></div>  
- </div>  
-</section>  <div class="feature-band" id="about">  
- <h2>ZER — Born in Morocco</h2>  
- <p id="aboutText">هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.</p>  
-</div>  <section class="section">  
- <div class="products-note">  
-  <strong id="catalogTitle">الكتالوغ والطلبات</strong><br>  
-  <span id="catalogText">الكتالوغ والمنتجات والسلة والطلبات ستضاف في المرحلة المقبلة.</span>  
- </div>  
-</section>  
-</main>  
-<footer>© 2026 ZER 😈 — Casablanca, Morocco</footer>  
-
-<!-- ZER PART 2: MUSIC + LANGUAGE -->
-<div class="music-dock" id="musicDock">
-  <div class="music-disc" id="musicDisc"></div>
-  <div class="music-info">
-    <b>ZER ORIGINAL SOUND</b>
-    <small id="musicStatus">Music ready</small>
-  </div>
-  <div class="music-controls">
-    <button id="musicPlay" type="button">▶</button>
-    <button id="musicStop" type="button">■</button>
-  </div>
-</div>
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ZER 😈 — Official Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--red:#bd1230;--gold:#b99a55;--cream:#f2e8d5}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:var(--cream);font-family:Amiri,serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 5%,#4b0715,transparent 34%),linear-gradient(135deg,#080808,#10090b 55%,#080808)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1220px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:#080808ed;border-bottom:1px solid #4b2630}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font:42px UnifrakturMaguntia;color:var(--gold)}
+.logo small{display:block;font:10px Arial;letter-spacing:4px;text-align:center;color:white}
+nav{display:flex;gap:20px}
+nav a:hover{color:var(--gold)}
+.tools{display:flex;gap:8px}
+.goldbtn,.iconbtn{border:1px solid var(--gold);background:linear-gradient(135deg,#453318,#17100a);color:#f4dda5;padding:9px 14px;border-radius:4px}
+.hero{min-height:520px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding-top:50px;padding-bottom:50px}
+.eyebrow{color:var(--gold);font:12px Arial;letter-spacing:4px}
+.hero h1{font:clamp(58px,8vw,100px)/1.05 UnifrakturMaguntia;margin:18px 0}
+.hero h1 span{color:#ed2344}
+.hero p{font-size:23px;line-height:1.8;color:#d1c4bd}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.primary,.outline{display:inline-block;padding:12px 24px;border-radius:4px}
+.primary{background:linear-gradient(120deg,#970b24,#e21b3c);border:1px solid #e76b7d;color:white}
+.outline{border:1px solid var(--gold);color:var(--gold)}
+.hero-art{height:400px;position:relative;overflow:hidden;border:1px solid #763344;background:linear-gradient(145deg,#300b18,#080808 65%);display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:150%;height:2px;background:#e21b3c;transform:rotate(-28deg);box-shadow:0 80px 0 #a20c2a,0 180px 0 #7a0a20}
+.hero-mark{text-align:center;z-index:1}
+.hero-mark b{font:140px UnifrakturMaguntia;color:var(--gold)}
+.hero-mark span{display:block;font:12px Arial;letter-spacing:6px}
+.section{padding:55px 0}
+.heading{margin-bottom:22px}
+.heading h2{font:42px UnifrakturMaguntia;color:var(--gold);margin:0}
+.heading p{color:#b8aaa4}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tile{min-height:140px;display:flex;flex-direction:column;justify-content:end;padding:18px;border:1px solid #512431;background:linear-gradient(145deg,#32101c,#100b0d)}
+.tile b{font:25px UnifrakturMaguntia;color:var(--gold)}
+.tile span{color:#d0c2bc}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.season{text-align:center;padding:24px;border:1px solid #562432;background:#150d10}
+.season b{display:block;color:#ed2344;font:20px Arial;margin-bottom:8px}
+.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.catalog-tools input,.catalog-tools select,.checkout input{background:#151112;border:1px solid #6b424b;color:var(--cream);padding:10px;border-radius:4px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#130f10;border:1px solid #42232b;position:relative;overflow:hidden}
+.product img{width:100%;height:250px;object-fit:cover;display:block;background:#241519}
+.product-info{padding:14px}
+.product-info small{color:var(--gold)}
+.product-info h3{margin:5px 0;font-size:21px}
+.price{color:#f2d89d;font:20px Arial}
+.product-actions{display:flex;margin-top:12px}
+.product-actions button{width:100%}
+.fav{position:absolute;top:10px;left:10px;background:#090909bb;border:1px solid #8c6870;color:white;border-radius:50%;width:36px;height:36px}
+.tag{position:absolute;top:10px;right:10px;background:var(--red);padding:4px 9px}
+.brand-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.brand{border:1px solid #6b4c32;background:#120e0d;padding:14px 24px;color:#e6d4a8;font:22px UnifrakturMaguntia}
+.band{text-align:center;padding:42px 20px;border-block:1px solid #542431;background:linear-gradient(90deg,#080808,#300916,#080808)}
+.band h2{font:42px UnifrakturMaguntia;color:var(--gold);margin:0 0 8px}
+.band p{font-size:19px;color:#d0c2bc}
+footer{text-align:center;color:#a99b94;padding:28px;border-top:1px solid #43212b}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:#100d0e;z-index:50;border-left:1px solid var(--gold);padding:22px;transform:translateX(105%);transition:.25s;overflow:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.cart-line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #42232b;align-items:center}
+.cart-line img{width:65px;height:75px;object-fit:cover}
+.cart-line .grow{flex:1}
+.cart-line button{background:#211719;border:1px solid #69404a;color:#f2d89d;padding:4px 8px}
+.total{font:22px Arial;color:var(--gold);margin:18px 0}
+.checkout{display:grid;gap:10px}
+.checkout input{width:100%}
+.note{color:#b8aaa4;font-size:14px}
+.music{position:fixed;bottom:14px;left:14px;z-index:25;background:#110d0e;border:1px solid var(--gold);padding:9px 12px;display:flex;align-items:center;gap:9px;border-radius:6px}
+.music button{background:#241519;color:#f2d89d;border:1px solid #68404a;padding:6px 9px}
+.disc{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#d9bd7a 0 12%,#75112a 14% 40%,#050505 42%);animation:spin 4s linear infinite;animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc.on{animation-play-state:running}
+@media(max-width:850px){
+nav{display:none}
+.hero{grid-template-columns:1fr}
+.hero-art{height:300px}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:repeat(2,1fr)}
+.product img{height:200px}
+.seasons{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:430px){
+.wrap{padding-left:14px;padding-right:14px}
+.tools .goldbtn{display:none}
+.products{gap:9px}
+.product img{height:175px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">ZER 😈<small>CASA • MOROCCO</small></a>
+<nav><a href="#home">الرئيسية</a><a href="#collections">المجموعات</a><a href="#catalog">المنتجات</a><a href="#brands">البراندات</a><a href="#about">عن ZER</a></nav>
+<div class="tools"><button class="iconbtn" id="showFav">♡ المفضلة <span id="favCount">0</span></button><button class="goldbtn" id="openCart">السلة (<span id="cartCount">0</span>)</button></div>
+</div></header>
+<main>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow">MOROCCAN ROOTS • GLOBAL ATTITUDE</div>
+<h1><span>ZER</span> — Wear Your<br>Dark Side.</h1>
+<p>أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.</p>
+<div class="actions"><a class="primary" href="#catalog">اكتشف المجموعات</a><a class="outline" href="#about">قصة ZER</a></div></div>
+<div class="hero-art"><div class="hero-mark"><b>ZER</b><span>MADE OF ATTITUDE</span></div></div>
+</section>
+<section class="wrap section" id="collections">
+<div class="heading"><h2>عائلات ZER</h2><p>خمس هويات، روح واحدة.</p></div>
+<div class="tiles">
+<a class="tile" href="#catalog" data-filter="Streetwear"><b>ZER STREET</b><span>جرأة الشارع</span></a>
+<a class="tile" href="#catalog" data-filter="Sport"><b>ZER SPORT</b><span>حركة بلا حدود</span></a>
+<a class="tile" href="#catalog" data-filter="Luxury"><b>ZER LUXE</b><span>فخامة التفاصيل</span></a>
+<a class="tile" href="#catalog" data-filter="Kids"><b>ZER KIDS</b><span>ستايل للصغار</span></a>
+<a class="tile" href="#catalog" data-filter="Accessories"><b>ZER ACCESSORIES</b><span>اللمسة الأخيرة</span></a>
+</div></section>
+<section class="wrap section">
+<div class="heading"><h2>مجموعات المواسم</h2><p>تصاميم كتواكب كل فصل.</p></div>
+<div class="seasons"><div class="season"><b>01 / SPRING</b>الربيع</div><div class="season"><b>02 / SUMMER</b>الصيف</div><div class="season"><b>03 / AUTUMN</b>الخريف</div><div class="season"><b>04 / WINTER</b>الشتاء</div></div>
+</section>
+<section class="wrap section" id="catalog">
+<div class="heading"><h2>كتالوغ ZER</h2><p>منتجات وأسعار وصور تجريبية، بدّلها بمنتجاتك الحقيقية قبل البيع.</p></div>
+<div class="catalog-tools">
+<input id="search" placeholder="قلب على منتج...">
+<select id="category"><option value="all">كل المجموعات</option><option value="Streetwear">Streetwear</option><option value="Sport">Sport</option><option value="Luxury">Luxury</option><option value="Kids">Kids</option><option value="Accessories">Accessories</option></select>
+<select id="sort"><option value="default">الترتيب الافتراضي</option><option value="low">الثمن: من الأقل</option><option value="high">الثمن: من الأعلى</option></select>
+</div><div class="products" id="products"></div>
+</section>
+<section class="band" id="brands">
+<h2>Global inspiration. ZER identity.</h2>
+<p>أسماء ماركات للإلهام والمقارنة، ولا تعني أن ZER موزّع معتمد لها.</p>
+<div class="wrap brand-strip" style="margin-top:22px"><span class="brand">NIKE</span><span class="brand">ADIDAS</span><span class="brand">PUMA</span><span class="brand">NEW BALANCE</span><span class="brand">THE NORTH FACE</span><span class="brand">LACOSTE</span></div>
+</section>
+<section class="band" id="about"><h2>ZER — Born in Morocco</h2><p>هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.</p></section>
+</main>
+<footer>© 2026 ZER 😈 — Casablanca, Morocco · الدفع عند الاستلام COD</footer>
+<aside class="drawer" id="drawer">
+<div class="drawer-head"><h2 style="color:var(--gold)">سلة ZER</h2><button class="iconbtn" id="closeCart">إغلاق ✕</button></div>
+<div id="cartItems"></div><div class="total" id="total">المجموع: 0 DH</div>
+<p class="note">الدفع عند الاستلام. هاد النسخة تجريبية والطلب ما كيتسيفطش فعلياً.</p>
+<form class="checkout" id="checkout">
+<input required name="customer" placeholder="الاسم الكامل">
+<input required name="phone" type="tel" placeholder="رقم الهاتف">
+<input required name="city" placeholder="المدينة">
+<input required name="address" placeholder="العنوان بالتفصيل">
+<button class="primary" type="submit">حضّر ملخص الطلب</button>
+</form><p id="orderMsg" class="note"></p>
+</aside>
+<div class="music"><div class="disc" id="disc"></div><span style="font-size:13px;color:var(--gold)">ZER ORIGINAL</span><button id="play">▶</button><button id="stop">■</button></div>
 <script>
-const translations = {
-  ar: {
-    home:"الرئيسية", lines:"العائلات", seasons:"المواسم", about:"عن ZER",
-    discoverBtn:"اكتشف ZER", heroText:"أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.",
-    discover:"اكتشف المجموعات", story:"قصة ZER",
-    linesTitle:"عائلات ZER", linesSub:"خمس هويات، روح واحدة.",
-    seasonTitle:"مجموعات المواسم", seasonSub:"تصاميم كتواكب كل فصل.",
-    aboutText:"هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.",
-    catalogTitle:"الكتالوغ والطلبات",
-    catalogText:"الكتالوغ والمنتجات والسلة والطلبات ستضاف في المرحلة المقبلة.",
-    music:"الموسيقى جاهزة", playing:"الموسيقى تعمل", stopped:"الموسيقى متوقفة"
-  },
-  fr: {
-    home:"Accueil", lines:"Collections", seasons:"Saisons", about:"À propos",
-    discoverBtn:"Découvrir ZER", heroText:"L'élégance marocaine avec une âme internationale. Un style audacieux, des détails raffinés et une identité unique.",
-    discover:"Découvrir les collections", story:"L'histoire de ZER",
-    linesTitle:"Les univers ZER", linesSub:"Cinq identités, un seul esprit.",
-    seasonTitle:"Collections saisonnières", seasonSub:"Des créations pour chaque saison.",
-    aboutText:"Une identité marocaine. Une ambition mondiale. Le luxe dans les détails, la force dans la présence.",
-    catalogTitle:"Catalogue et commandes",
-    catalogText:"Le catalogue, les produits, le panier et les commandes seront ajoutés dans la prochaine étape.",
-    music:"Musique prête", playing:"Musique en cours", stopped:"Musique arrêtée"
-  },
-  en: {
-    home:"Home", lines:"Collections", seasons:"Seasons", about:"About ZER",
-    discoverBtn:"Discover ZER", heroText:"Moroccan elegance with a global spirit. Bold style, refined details and a truly unique identity.",
-    discover:"Discover collections", story:"The ZER story",
-    linesTitle:"ZER Collections", linesSub:"Five identities, one spirit.",
-    seasonTitle:"Seasonal Collections", seasonSub:"Designs for every season.",
-    aboutText:"Moroccan identity. Global ambition. Luxury in the details, strength in the presence.",
-    catalogTitle:"Catalogue & Orders",
-    catalogText:"The catalogue, products, shopping cart and orders will be added in the next stage.",
-    music:"Music ready", playing:"Music playing", stopped:"Music stopped"
-  }
-};
-
-const languageSelect = document.getElementById("language");
-
-function setLanguage(lang) {
-  const t = translations[lang] || translations.ar;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-i]").forEach(el => {
-    const key = el.dataset.i;
-    if (t[key]) el.textContent = t[key];
-  });
-
-  document.querySelectorAll("[data-" + lang + "]").forEach(el => {
-    el.textContent = el.getAttribute("data-" + lang);
-  });
-
-  const ids = {
-    heroText:"heroText",
-    discover:"discover",
-    story:"story",
-    linesTitle:"linesTitle",
-    linesSub:"linesSub",
-    seasonTitle:"seasonTitle",
-    seasonSub:"seasonSub",
-    aboutText:"aboutText",
-    catalogTitle:"catalogTitle",
-    catalogText:"catalogText"
-  };
-
-  Object.entries(ids).forEach(([key,id]) => {
-    const el = document.getElementById(id);
-    if (el && t[key]) el.textContent = t[key];
-  });
-
-  const discoverButton = document.querySelector(".navtools .goldbtn");
-  if (discoverButton) discoverButton.textContent = t.discoverBtn;
-
-  document.getElementById("musicStatus").textContent = t.music;
-}
-
-languageSelect.addEventListener("change", e => {
-  setLanguage(e.target.value);
-});
-
-setLanguage("ar");
-
-/* Original ZER music generated locally */
-let audioContext = null;
-let masterGain = null;
-let musicTimer = null;
-let noteIndex = 0;
-
-const melody = [
-  196, 246.94, 293.66, 246.94,
-  220, 261.63, 329.63, 261.63,
-  196, 246.94, 293.66, 392,
-  329.63, 293.66, 246.94, 220
+const productsData=[
+{id:1,name:"ZER Shadow Hoodie",cat:"Streetwear",price:349,season:"Winter",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"ZER Sport Set",cat:"Sport",price:429,season:"Spring",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"ZER Classic Jacket",cat:"Luxury",price:599,season:"Autumn",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"ZER Street Tee",cat:"Streetwear",price:179,season:"Summer",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"ZER Kids Outfit",cat:"Kids",price:229,season:"Summer",img:"https://images.unsplash.com/photo-1519238263530-99a2?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"ZER Signature Cap",cat:"Accessories",price:129,season:"Spring",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80"},
+{id:7,name:"ZER Urban Bag",cat:"Accessories",price:259,season:"Autumn",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"},
+{id:8,name:"ZER Premium Sweat",cat:"Luxury",price:389,season:"Winter",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=80"}
 ];
-
-function playNote() {
-  if (!audioContext || !masterGain) return;
-
-  const frequency = melody[noteIndex % melody.length];
-  noteIndex++;
-
-  const oscillator = audioContext.createOscillator();
-  const volume = audioContext.createGain();
-
-  oscillator.type = "triangle";
-  oscillator.frequency.value = frequency;
-
-  volume.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  volume.gain.exponentialRampToValueAtTime(
-    0.07, audioContext.currentTime + 0.08
-  );
-  volume.gain.exponentialRampToValueAtTime(
-    0.0001, audioContext.currentTime + 0.7
-  );
-
-  oscillator.connect(volume);
-  volume.connect(masterGain);
-
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 0.75);
+let cart=[],favorites=new Set(),showingFavorites=false;
+const $=id=>document.getElementById(id),grid=$("products");
+function renderProducts(){
+const query=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
+let list=productsData.filter(p=>(cat==="all"||p.cat===cat)&&p.name.toLowerCase().includes(query)&&(!showingFavorites||favorites.has(p.id)));
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+grid.innerHTML=list.map(p=>`<article class="product"><span class="tag">${p.cat}</span><button class="fav" data-fav="${p.id}">${favorites.has(p.id)?"♥":"♡"}</button><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.alt='الصورة غير متاحة'"><div class="product-info"><small>${p.season} · ZER COLLECTION</small><h3>${p.name}</h3><div class="price">${p.price} DH</div><div class="product-actions"><button class="goldbtn" data-add="${p.id}">أضف للسلة</button></div></div></article>`).join("")||"<p>ما كاين حتى منتج مطابق.</p>";
+$("favCount").textContent=favorites.size;
 }
-
-async function startMusic() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    masterGain = audioContext.createGain();
-    masterGain.gain.value = 0.55;
-    masterGain.connect(audioContext.destination);
-  }
-
-  if (audioContext.state === "suspended") {
-    await audioContext.resume();
-  }
-
-  if (musicTimer) return;
-
-  playNote();
-  musicTimer = setInterval(playNote, 650);
-
-  document.getElementById("musicDisc").classList.add("playing");
-  document.getElementById("musicStatus").textContent =
-    translations[languageSelect.value].playing;
-
-  document.getElementById("musicPlay").textContent = "Ⅱ";
+function renderCart(){
+$("cartCount").textContent=cart.reduce((n,p)=>n+p.qty,0);
+$("cartItems").innerHTML=cart.map(p=>`<div class="cart-line"><img src="${p.img}" alt=""><div class="grow"><b>${p.name}</b><p>${p.price} DH × ${p.qty}</p><button data-remove="${p.id}">حذف</button></div><button data-minus="${p.id}">−</button><button data-plus="${p.id}">+</button></div>`).join("")||"<p>السلة خاوية دابا.</p>";
+$("total").textContent="المجموع: "+cart.reduce((n,p)=>n+p.price*p.qty,0)+" DH";
 }
-
-function stopMusic() {
-  if (musicTimer) {
-    clearInterval(musicTimer);
-    musicTimer = null;
-  }
-
-  if (masterGain && audioContext) {
-    masterGain.gain.setTargetAtTime(
-      0, audioContext.currentTime, 0.08
-    );
-  }
-
-  document.getElementById("musicDisc").classList.remove("playing");
-  document.getElementById("musicStatus").textContent =
-    translations[languageSelect.value].stopped;
-
-  document.getElementById("musicPlay").textContent = "▶";
-}
-
-document.getElementById("musicPlay").addEventListener("click", async () => {
-  if (musicTimer) {
-    stopMusic();
-  } else {
-    if (masterGain && audioContext) {
-      masterGain.gain.setTargetAtTime(
-        0.55, audioContext.currentTime, 0.08
-      );
-    }
-    await startMusic();
-  }
+grid.addEventListener("click",e=>{
+const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-fav]");
+if(add){const p=productsData.find(x=>x.id===Number(add.dataset.add)),line=cart.find(x=>x.id===p.id);line?line.qty++:cart.push({...p,qty:1});renderCart()}
+if(fav){const id=Number(fav.dataset.fav);favorites.has(id)?favorites.delete(id):favorites.add(id);renderProducts()}
 });
-
-document.getElementById("musicStop").addEventListener("click", stopMusic);
+$("cartItems").addEventListener("click",e=>{
+const id=Number(e.target.dataset.remove||e.target.dataset.plus||e.target.dataset.minus);if(!id)return;
+const p=cart.find(x=>x.id===id);
+if(e.target.dataset.remove)cart=cart.filter(x=>x.id!==id);
+else if(e.target.dataset.plus)p.qty++;
+else if(--p.qty<=0)cart=cart.filter(x=>x.id!==id);
+renderCart();
+});
+["search","category","sort"].forEach(id=>$(id).addEventListener("input",()=>{showingFavorites=false;renderProducts()}));
+document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("click",()=>{$("category").value=el.dataset.filter;showingFavorites=false;renderProducts()}));
+$("showFav").onclick=()=>{showingFavorites=!showingFavorites;$("category").value="all";$("search").value="";renderProducts();$("catalog").scrollIntoView()};
+$("openCart").onclick=()=>$("drawer").classList.add("open");
+$("closeCart").onclick=()=>$("drawer").classList.remove("open");
+$("checkout").addEventListener("submit",e=>{
+e.preventDefault();
+if(!cart.length){$("orderMsg").textContent="زيد منتج للسلة قبل تحضير الطلب.";return}
+const f=new FormData(e.target),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
+$("orderMsg").textContent=`ملخص تجريبي: ${f.get("customer")}، ${f.get("city")}، المجموع ${total} DH، الدفع عند الاستلام. لم يتم إرسال الطلب فعلياً.`;
+});
+renderProducts();renderCart();
+let audio=null,osc=null,gain=null;
+$("play").onclick=async()=>{
+if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=.035;gain.connect(audio.destination)}
+await audio.resume();
+if(osc)return;
+osc=audio.createOscillator();osc.type="triangle";osc.frequency.value=196;osc.connect(gain);osc.start();$("disc").classList.add("on");
+};
+$("stop").onclick=()=>{if(osc){osc.stop();osc=null}$("disc").classList.remove("on")};
 </script>
-
 </body>
 </html>

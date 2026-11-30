@@ -1,220 +1,595 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>ZER 😈 — Official Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ZER 😈 | ZERO MEDIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
 <style>
-:root{--black:#080808;--red:#bd1230;--gold:#b99a55;--cream:#f2e8d5}
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:var(--cream);font-family:Amiri,serif}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 5%,#4b0715,transparent 34%),linear-gradient(135deg,#080808,#10090b 55%,#080808)}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.wrap{max-width:1220px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:20;background:#080808ed;border-bottom:1px solid #4b2630}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font:42px UnifrakturMaguntia;color:var(--gold)}
-.logo small{display:block;font:10px Arial;letter-spacing:4px;text-align:center;color:white}
-nav{display:flex;gap:20px}
-nav a:hover{color:var(--gold)}
-.tools{display:flex;gap:8px}
-.goldbtn,.iconbtn{border:1px solid var(--gold);background:linear-gradient(135deg,#453318,#17100a);color:#f4dda5;padding:9px 14px;border-radius:4px}
-.hero{min-height:520px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding-top:50px;padding-bottom:50px}
-.eyebrow{color:var(--gold);font:12px Arial;letter-spacing:4px}
-.hero h1{font:clamp(58px,8vw,100px)/1.05 UnifrakturMaguntia;margin:18px 0}
-.hero h1 span{color:#ed2344}
-.hero p{font-size:23px;line-height:1.8;color:#d1c4bd}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.primary,.outline{display:inline-block;padding:12px 24px;border-radius:4px}
-.primary{background:linear-gradient(120deg,#970b24,#e21b3c);border:1px solid #e76b7d;color:white}
-.outline{border:1px solid var(--gold);color:var(--gold)}
-.hero-art{height:400px;position:relative;overflow:hidden;border:1px solid #763344;background:linear-gradient(145deg,#300b18,#080808 65%);display:grid;place-items:center}
-.hero-art:before{content:"";position:absolute;width:150%;height:2px;background:#e21b3c;transform:rotate(-28deg);box-shadow:0 80px 0 #a20c2a,0 180px 0 #7a0a20}
-.hero-mark{text-align:center;z-index:1}
-.hero-mark b{font:140px UnifrakturMaguntia;color:var(--gold)}
-.hero-mark span{display:block;font:12px Arial;letter-spacing:6px}
-.section{padding:55px 0}
-.heading{margin-bottom:22px}
-.heading h2{font:42px UnifrakturMaguntia;color:var(--gold);margin:0}
-.heading p{color:#b8aaa4}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.tile{min-height:140px;display:flex;flex-direction:column;justify-content:end;padding:18px;border:1px solid #512431;background:linear-gradient(145deg,#32101c,#100b0d)}
-.tile b{font:25px UnifrakturMaguntia;color:var(--gold)}
-.tile span{color:#d0c2bc}
-.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.season{text-align:center;padding:24px;border:1px solid #562432;background:#150d10}
-.season b{display:block;color:#ed2344;font:20px Arial;margin-bottom:8px}
-.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.catalog-tools input,.catalog-tools select,.checkout input{background:#151112;border:1px solid #6b424b;color:var(--cream);padding:10px;border-radius:4px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{background:#130f10;border:1px solid #42232b;position:relative;overflow:hidden}
-.product img{width:100%;height:250px;object-fit:cover;display:block;background:#241519}
-.product-info{padding:14px}
-.product-info small{color:var(--gold)}
-.product-info h3{margin:5px 0;font-size:21px}
-.price{color:#f2d89d;font:20px Arial}
-.product-actions{display:flex;margin-top:12px}
-.product-actions button{width:100%}
-.fav{position:absolute;top:10px;left:10px;background:#090909bb;border:1px solid #8c6870;color:white;border-radius:50%;width:36px;height:36px}
-.tag{position:absolute;top:10px;right:10px;background:var(--red);padding:4px 9px}
-.brand-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.brand{border:1px solid #6b4c32;background:#120e0d;padding:14px 24px;color:#e6d4a8;font:22px UnifrakturMaguntia}
-.band{text-align:center;padding:42px 20px;border-block:1px solid #542431;background:linear-gradient(90deg,#080808,#300916,#080808)}
-.band h2{font:42px UnifrakturMaguntia;color:var(--gold);margin:0 0 8px}
-.band p{font-size:19px;color:#d0c2bc}
-footer{text-align:center;color:#a99b94;padding:28px;border-top:1px solid #43212b}
-.drawer{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:#100d0e;z-index:50;border-left:1px solid var(--gold);padding:22px;transform:translateX(105%);transition:.25s;overflow:auto}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center}
-.cart-line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #42232b;align-items:center}
-.cart-line img{width:65px;height:75px;object-fit:cover}
-.cart-line .grow{flex:1}
-.cart-line button{background:#211719;border:1px solid #69404a;color:#f2d89d;padding:4px 8px}
-.total{font:22px Arial;color:var(--gold);margin:18px 0}
-.checkout{display:grid;gap:10px}
-.checkout input{width:100%}
-.note{color:#b8aaa4;font-size:14px}
-.music{position:fixed;bottom:14px;left:14px;z-index:25;background:#110d0e;border:1px solid var(--gold);padding:9px 12px;display:flex;align-items:center;gap:9px;border-radius:6px}
-.music button{background:#241519;color:#f2d89d;border:1px solid #68404a;padding:6px 9px}
-.disc{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#d9bd7a 0 12%,#75112a 14% 40%,#050505 42%);animation:spin 4s linear infinite;animation-play-state:paused}
-@keyframes spin{to{transform:rotate(360deg)}}
-.disc.on{animation-play-state:running}
-@media(max-width:850px){
-nav{display:none}
-.hero{grid-template-columns:1fr}
-.hero-art{height:300px}
-.tiles{grid-template-columns:repeat(2,1fr)}
-.products{grid-template-columns:repeat(2,1fr)}
-.product img{height:200px}
-.seasons{grid-template-columns:repeat(2,1fr)}
+:root {
+  --black:#080808;
+  --red:#970d20;
+  --gold:#b99a59;
+  --cream:#e9dfca;
 }
-@media(max-width:430px){
-.wrap{padding-left:14px;padding-right:14px}
-.tools .goldbtn{display:none}
-.products{gap:9px}
-.product img{height:175px}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--black);
+  color:var(--cream);
+  font-family:'Amiri',serif;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.topbar {
+  background:#16090b;
+  color:var(--gold);
+  text-align:center;
+  padding:8px;
+  font-size:14px;
+  border-bottom:1px solid #4b2024;
+}
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 5%;
+  border-bottom:1px solid #49351d;
+  background:#090909;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo {
+  font-family:'UnifrakturMaguntia',cursive;
+  font-size:39px;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+.header-actions {display:flex;gap:15px}
+.header-actions button {
+  background:none;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:7px 12px;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  padding:13px;
+  background:#12090a;
+  border-bottom:1px solid #4a2024;
+}
+nav a {font-size:17px}
+nav a:hover {color:var(--gold)}
+.hero {
+  min-height:540px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.88),rgba(70,0,10,.45),rgba(0,0,0,.88)),
+  url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800') center/cover;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    120deg,transparent 0 90px,
+    rgba(170,10,30,.16) 92px,
+    transparent 95px 170px
+  );
+}
+.hero-content {position:relative;max-width:750px}
+.hero h1 {
+  font-family:'UnifrakturMaguntia',cursive;
+  font-size:clamp(55px,12vw,105px);
+  color:var(--gold);
+  text-shadow:0 4px 25px #000;
+}
+.hero h2 {font-size:30px;color:white;margin:10px}
+.hero p {font-size:19px;margin:15px 0 28px}
+.gold-btn {
+  display:inline-block;
+  background:linear-gradient(135deg,#d3b875,#94733b);
+  color:#090909;
+  border:1px solid #e4ca88;
+  padding:12px 30px;
+  font-weight:bold;
+  transition:.3s;
+}
+.gold-btn:hover {transform:translateY(-3px);filter:brightness(1.15)}
+.section {padding:55px 5%}
+.section-title {
+  text-align:center;
+  margin-bottom:30px;
+}
+.section-title h2 {
+  font-family:'UnifrakturMaguntia',cursive;
+  font-size:42px;
+  color:var(--gold);
+}
+.section-title p {color:#b8a98c}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+}
+.category {
+  min-height:190px;
+  display:flex;
+  justify-content:end;
+  align-items:center;
+  flex-direction:column;
+  padding:18px 8px;
+  text-align:center;
+  border:1px solid #65452a;
+  background:linear-gradient(0deg,#090909,transparent),
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600') center/cover;
+  transition:.3s;
+}
+.category:nth-child(even) {background-color:#360b12}
+.category:hover {border-color:var(--gold);transform:translateY(-4px)}
+.category h3 {font-size:23px;color:white}
+.season-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.season {
+  padding:35px 10px;
+  text-align:center;
+  background:#17090b;
+  border:1px solid #71303a;
+  color:var(--gold);
+  font-size:22px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product {
+  background:#111;
+  border:1px solid #30251c;
+  padding:10px;
+  transition:.3s;
+}
+.product:hover {border-color:var(--gold)}
+.product img {
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  display:block;
+}
+.product h3 {font-size:20px;margin-top:10px}
+.price {color:var(--gold);font-size:20px}
+.product button {
+  width:100%;
+  margin-top:10px;
+  padding:9px;
+  background:#a4864b;
+  color:#090909;
+  border:0;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  text-align:center;
+}
+.feature {
+  padding:25px 12px;
+  border:1px solid #513c25;
+  background:#110d0b;
+}
+.feature h3 {color:var(--gold);font-size:22px}
+.music {
+  margin:25px 5%;
+  padding:17px;
+  background:#16090b;
+  border:1px solid var(--gold);
+  text-align:center;
+}
+.music button {
+  background:var(--gold);
+  border:0;
+  padding:7px 20px;
+}
+footer {
+  padding:35px 20px;
+  text-align:center;
+  background:#050505;
+  border-top:1px solid #49351d;
+  color:#bca979;
+}
+.mobile-nav {display:none}
+@media(max-width:700px) {
+  header {padding:10px 4%}
+  .logo {font-size:31px}
+  nav {gap:15px;overflow:auto;justify-content:flex-start}
+  nav a {white-space:nowrap;font-size:15px}
+  .hero {min-height:440px}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .season-grid {grid-template-columns:repeat(2,1fr)}
+  .products {grid-template-columns:repeat(2,1fr);gap:10px}
+  .features {grid-template-columns:1fr}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;left:0;right:0;
+    z-index:30;
+    justify-content:space-around;
+    padding:12px 5px;
+    background:#090909;
+    border-top:1px solid var(--gold);
+  }
+  .mobile-nav a {font-size:14px;color:var(--gold)}
+  footer {padding-bottom:75px}
 }
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav">
-<a class="logo" href="#home">ZER 😈<small>CASA • MOROCCO</small></a>
-<nav><a href="#home">الرئيسية</a><a href="#collections">المجموعات</a><a href="#catalog">المنتجات</a><a href="#brands">البراندات</a><a href="#about">عن ZER</a></nav>
-<div class="tools"><button class="iconbtn" id="showFav">♡ المفضلة <span id="favCount">0</span></button><button class="goldbtn" id="openCart">السلة (<span id="cartCount">0</span>)</button></div>
-</div></header>
+<div class="topbar">ZER 😈 — الأناقة تبدأ من هنا | التوصيل لجميع مدن المغرب</div>
+
+<header>
+  <div class="logo">ZER 😈</div>
+  <div class="header-actions">
+    <button onclick="alert('قريباً: المفضلة')">♡</button>
+    <button onclick="alert('السلة')">🛍</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#categories">المجموعات</a>
+  <a href="#products">المنتجات</a>
+  <a href="#seasons">المواسم</a>
+  <a href="#about">عن ZER</a>
+</nav>
+
 <main>
-<section class="wrap hero" id="home">
-<div><div class="eyebrow">MOROCCAN ROOTS • GLOBAL ATTITUDE</div>
-<h1><span>ZER</span> — Wear Your<br>Dark Side.</h1>
-<p>أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.</p>
-<div class="actions"><a class="primary" href="#catalog">اكتشف المجموعات</a><a class="outline" href="#about">قصة ZER</a></div></div>
-<div class="hero-art"><div class="hero-mark"><b>ZER</b><span>MADE OF ATTITUDE</span></div></div>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>ZERO MEDIA</h1>
+    <h2>أناقة لا تشبه أحداً</h2>
+    <p>اكتشف عالماً من الأزياء العصرية والفخامة مع ZER</p>
+    <a class="gold-btn" href="#products">اكتشف المجموعة</a>
+  </div>
 </section>
-<section class="wrap section" id="collections">
-<div class="heading"><h2>عائلات ZER</h2><p>خمس هويات، روح واحدة.</p></div>
-<div class="tiles">
-<a class="tile" href="#catalog" data-filter="Streetwear"><b>ZER STREET</b><span>جرأة الشارع</span></a>
-<a class="tile" href="#catalog" data-filter="Sport"><b>ZER SPORT</b><span>حركة بلا حدود</span></a>
-<a class="tile" href="#catalog" data-filter="Luxury"><b>ZER LUXE</b><span>فخامة التفاصيل</span></a>
-<a class="tile" href="#catalog" data-filter="Kids"><b>ZER KIDS</b><span>ستايل للصغار</span></a>
-<a class="tile" href="#catalog" data-filter="Accessories"><b>ZER ACCESSORIES</b><span>اللمسة الأخيرة</span></a>
-</div></section>
-<section class="wrap section">
-<div class="heading"><h2>مجموعات المواسم</h2><p>تصاميم كتواكب كل فصل.</p></div>
-<div class="seasons"><div class="season"><b>01 / SPRING</b>الربيع</div><div class="season"><b>02 / SUMMER</b>الصيف</div><div class="season"><b>03 / AUTUMN</b>الخريف</div><div class="season"><b>04 / WINTER</b>الشتاء</div></div>
+
+<div class="music">
+  <p>ZERO MUSIC — الموسيقى المغربية</p>
+  <audio id="musicPlayer" controls style="width:100%;margin:10px 0"></audio>
+  <small>يمكن إضافة ملفات الموسيقى الخاصة بالمتجر لاحقاً</small>
+</div>
+
+<section class="section" id="categories">
+  <div class="section-title">
+    <h2>مجموعات ZER</h2>
+    <p>اختَر أسلوبك الخاص</p>
+  </div>
+  <div class="categories">
+    <a class="category" href="#products"><h3>رجال</h3></a>
+    <a class="category" href="#products"><h3>نساء</h3></a>
+    <a class="category" href="#products"><h3>أطفال</h3></a>
+    <a class="category" href="#products"><h3>حقائب ومحافظ</h3></a>
+    <a class="category" href="#products"><h3>قبعات</h3></a>
+  </div>
 </section>
-<section class="wrap section" id="catalog">
-<div class="heading"><h2>كتالوغ ZER</h2><p>منتجات وأسعار وصور تجريبية، بدّلها بمنتجاتك الحقيقية قبل البيع.</p></div>
-<div class="catalog-tools">
-<input id="search" placeholder="قلب على منتج...">
-<select id="category"><option value="all">كل المجموعات</option><option value="Streetwear">Streetwear</option><option value="Sport">Sport</option><option value="Luxury">Luxury</option><option value="Kids">Kids</option><option value="Accessories">Accessories</option></select>
-<select id="sort"><option value="default">الترتيب الافتراضي</option><option value="low">الثمن: من الأقل</option><option value="high">الثمن: من الأعلى</option></select>
-</div><div class="products" id="products"></div>
+
+<section class="section" id="seasons">
+  <div class="section-title">
+    <h2>مجموعات المواسم</h2>
+    <p>أناقة لكل فصل</p>
+  </div>
+  <div class="season-grid">
+    <div class="season">مجموعة الربيع</div>
+    <div class="season">مجموعة الصيف</div>
+    <div class="season">مجموعة الخريف</div>
+    <div class="season">مجموعة الشتاء</div>
+  </div>
 </section>
-<section class="band" id="brands">
-<h2>Global inspiration. ZER identity.</h2>
-<p>أسماء ماركات للإلهام والمقارنة، ولا تعني أن ZER موزّع معتمد لها.</p>
-<div class="wrap brand-strip" style="margin-top:22px"><span class="brand">NIKE</span><span class="brand">ADIDAS</span><span class="brand">PUMA</span><span class="brand">NEW BALANCE</span><span class="brand">THE NORTH FACE</span><span class="brand">LACOSTE</span></div>
+
+<section class="section" id="products">
+  <div class="section-title">
+    <h2>اختيارات ZER</h2>
+    <p>اكتشف أحدث المنتجات</p>
+  </div>
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600" alt="أزياء عصرية">
+      <h3>Urban Collection</h3>
+      <p class="price">299 DH</p>
+      <button onclick="alert('سيتم تفعيل اختيار المقاس واللون في الجزء الثاني')">اكتشف المنتج</button>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="حذاء رياضي">
+      <h3>Sport Edition</h3>
+      <p class="price">399 DH</p>
+      <button onclick="alert('سيتم تفعيل اختيار المقاس واللون في الجزء الثاني')">اكتشف المنتج</button>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="حقيبة">
+      <h3>Luxury Bag</h3>
+      <p class="price">249 DH</p>
+      <button onclick="alert('سيتم تفعيل اختيار المقاس واللون في الجزء الثاني')">اكتشف المنتج</button>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600" alt="قبعة">
+      <h3>ZER Cap</h3>
+      <p class="price">129 DH</p>
+      <button onclick="alert('سيتم تفعيل اختيار المقاس واللون في الجزء الثاني')">اكتشف المنتج</button>
+    </article>
+  </div>
 </section>
-<section class="band" id="about"><h2>ZER — Born in Morocco</h2><p>هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.</p></section>
+
+<section class="section" id="about">
+  <div class="section-title"><h2>عالم ZER</h2></div>
+  <div class="features">
+    <div class="feature"><h3>التوصيل</h3><p>إلى جميع مدن المغرب</p></div>
+    <div class="feature"><h3>الدفع</h3><p>الدفع عند الاستلام COD</p></div>
+    <div class="feature"><h3>نقاط الوفاء</h3><p>كل 7 دراهم = نقطة واحدة</p></div>
+  </div>
+</section>
 </main>
-<footer>© 2026 ZER 😈 — Casablanca, Morocco · الدفع عند الاستلام COD</footer>
-<aside class="drawer" id="drawer">
-<div class="drawer-head"><h2 style="color:var(--gold)">سلة ZER</h2><button class="iconbtn" id="closeCart">إغلاق ✕</button></div>
-<div id="cartItems"></div><div class="total" id="total">المجموع: 0 DH</div>
-<p class="note">الدفع عند الاستلام. هاد النسخة تجريبية والطلب ما كيتسيفطش فعلياً.</p>
-<form class="checkout" id="checkout">
-<input required name="customer" placeholder="الاسم الكامل">
-<input required name="phone" type="tel" placeholder="رقم الهاتف">
-<input required name="city" placeholder="المدينة">
-<input required name="address" placeholder="العنوان بالتفصيل">
-<button class="primary" type="submit">حضّر ملخص الطلب</button>
-</form><p id="orderMsg" class="note"></p>
-</aside>
-<div class="music"><div class="disc" id="disc"></div><span style="font-size:13px;color:var(--gold)">ZER ORIGINAL</span><button id="play">▶</button><button id="stop">■</button></div>
+
+<footer>
+  <div class="logo">ZER 😈</div>
+  <p>ZERO MEDIA — Official Store</p>
+  <p>© 2026 ZER. جميع الحقوق محفوظة.</p>
+</footer>
+
+<div class="mobile-nav">
+  <a href="#home">الرئيسية</a>
+  <a href="#categories">المجموعات</a>
+  <a href="#products">المنتجات</a>
+  <a href="#about">حسابي</a>
+</div>
+
+<!-- ZERO MEDIA - PART 2: STORE INTERACTIONS -->
+
+<style>
+#zerModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:#000d;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+#zerModal.active{display:flex}
+.zer-box{
+  background:#15110e;
+  border:1px solid #b99a59;
+  width:min(430px,100%);
+  padding:24px;
+  color:#f5ead5;
+}
+.zer-box h2{color:#d3b875;margin-bottom:15px}
+.zer-box label{display:block;margin-top:12px}
+.zer-box select,.zer-box input{
+  width:100%;
+  padding:12px;
+  margin-top:5px;
+  background:#080808;
+  color:white;
+  border:1px solid #80653d;
+}
+.zer-box button{
+  padding:11px;
+  border:0;
+  margin-top:14px;
+  background:#b99a59;
+  color:#080808;
+  width:100%;
+}
+.zer-close{background:#790d1d!important;color:white!important}
+.zer-quantity{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:12px;
+}
+.zer-quantity button{width:40px;margin:0}
+#zerCart{
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:600;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+#zerCart.active{display:flex}
+.zer-cart-box{
+  background:#15110e;
+  border:1px solid #b99a59;
+  padding:22px;
+  width:min(450px,100%);
+  max-height:85vh;
+  overflow:auto;
+}
+.zer-cart-item{
+  padding:12px 0;
+  border-bottom:1px solid #59472d;
+}
+.zer-cart-item button{
+  width:auto;
+  padding:5px 12px;
+}
+</style>
+
+<div id="zerModal">
+  <div class="zer-box">
+    <h2 id="zerProductName">منتج ZER</h2>
+    <p id="zerProductPrice"></p>
+
+    <label>اختر المقاس</label>
+    <select id="zerSize">
+      <option value="">اختر المقاس</option>
+      <option>S</option><option>M</option>
+      <option>L</option><option>XL</option>
+      <option>XXL</option>
+      <option>مقاس موحد</option>
+    </select>
+
+    <label>اختر اللون</label>
+    <select id="zerColor">
+      <option value="">اختر اللون</option>
+      <option>أسود</option>
+      <option>أحمر</option>
+      <option>أبيض</option>
+      <option>ذهبي</option>
+    </select>
+
+    <label>الكمية</label>
+    <div class="zer-quantity">
+      <button onclick="changeQuantity(-1)">−</button>
+      <strong id="zerQuantity">1</strong>
+      <button onclick="changeQuantity(1)">+</button>
+    </div>
+
+    <button onclick="addToZerCart()">أضف إلى السلة</button>
+    <button class="zer-close" onclick="closeZerModal()">إغلاق</button>
+  </div>
+</div>
+
+<div id="zerCart">
+  <div class="zer-cart-box">
+    <h2 style="color:#d3b875">سلة ZER</h2>
+    <div id="zerCartItems"></div>
+    <h3 id="zerTotal" style="margin-top:15px">المجموع: 0 DH</h3>
+
+    <button onclick="checkoutZER()">تأكيد الطلب COD</button>
+    <button onclick="closeZerCart()" style="background:#790d1d;color:white">
+      متابعة التسوق
+    </button>
+  </div>
+</div>
+
 <script>
-const productsData=[
-{id:1,name:"ZER Shadow Hoodie",cat:"Streetwear",price:349,season:"Winter",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"},
-{id:2,name:"ZER Sport Set",cat:"Sport",price:429,season:"Spring",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"},
-{id:3,name:"ZER Classic Jacket",cat:"Luxury",price:599,season:"Autumn",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"},
-{id:4,name:"ZER Street Tee",cat:"Streetwear",price:179,season:"Summer",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
-{id:5,name:"ZER Kids Outfit",cat:"Kids",price:229,season:"Summer",img:"https://images.unsplash.com/photo-1519238263530-99a2?auto=format&fit=crop&w=700&q=80"},
-{id:6,name:"ZER Signature Cap",cat:"Accessories",price:129,season:"Spring",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80"},
-{id:7,name:"ZER Urban Bag",cat:"Accessories",price:259,season:"Autumn",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"},
-{id:8,name:"ZER Premium Sweat",cat:"Luxury",price:389,season:"Winter",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=80"}
-];
-let cart=[],favorites=new Set(),showingFavorites=false;
-const $=id=>document.getElementById(id),grid=$("products");
-function renderProducts(){
-const query=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
-let list=productsData.filter(p=>(cat==="all"||p.cat===cat)&&p.name.toLowerCase().includes(query)&&(!showingFavorites||favorites.has(p.id)));
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-grid.innerHTML=list.map(p=>`<article class="product"><span class="tag">${p.cat}</span><button class="fav" data-fav="${p.id}">${favorites.has(p.id)?"♥":"♡"}</button><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.alt='الصورة غير متاحة'"><div class="product-info"><small>${p.season} · ZER COLLECTION</small><h3>${p.name}</h3><div class="price">${p.price} DH</div><div class="product-actions"><button class="goldbtn" data-add="${p.id}">أضف للسلة</button></div></div></article>`).join("")||"<p>ما كاين حتى منتج مطابق.</p>";
-$("favCount").textContent=favorites.size;
+let zerCurrentProduct = null;
+let zerQty = 1;
+let zerCart = [];
+
+function openProduct(name,price){
+  zerCurrentProduct={name,price};
+  zerQty=1;
+  document.getElementById('zerProductName').textContent=name;
+  document.getElementById('zerProductPrice').textContent=price+' DH';
+  document.getElementById('zerQuantity').textContent='1';
+  document.getElementById('zerSize').value='';
+  document.getElementById('zerColor').value='';
+  document.getElementById('zerModal').classList.add('active');
 }
-function renderCart(){
-$("cartCount").textContent=cart.reduce((n,p)=>n+p.qty,0);
-$("cartItems").innerHTML=cart.map(p=>`<div class="cart-line"><img src="${p.img}" alt=""><div class="grow"><b>${p.name}</b><p>${p.price} DH × ${p.qty}</p><button data-remove="${p.id}">حذف</button></div><button data-minus="${p.id}">−</button><button data-plus="${p.id}">+</button></div>`).join("")||"<p>السلة خاوية دابا.</p>";
-$("total").textContent="المجموع: "+cart.reduce((n,p)=>n+p.price*p.qty,0)+" DH";
+
+function closeZerModal(){
+  document.getElementById('zerModal').classList.remove('active');
 }
-grid.addEventListener("click",e=>{
-const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-fav]");
-if(add){const p=productsData.find(x=>x.id===Number(add.dataset.add)),line=cart.find(x=>x.id===p.id);line?line.qty++:cart.push({...p,qty:1});renderCart()}
-if(fav){const id=Number(fav.dataset.fav);favorites.has(id)?favorites.delete(id):favorites.add(id);renderProducts()}
-});
-$("cartItems").addEventListener("click",e=>{
-const id=Number(e.target.dataset.remove||e.target.dataset.plus||e.target.dataset.minus);if(!id)return;
-const p=cart.find(x=>x.id===id);
-if(e.target.dataset.remove)cart=cart.filter(x=>x.id!==id);
-else if(e.target.dataset.plus)p.qty++;
-else if(--p.qty<=0)cart=cart.filter(x=>x.id!==id);
-renderCart();
-});
-["search","category","sort"].forEach(id=>$(id).addEventListener("input",()=>{showingFavorites=false;renderProducts()}));
-document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("click",()=>{$("category").value=el.dataset.filter;showingFavorites=false;renderProducts()}));
-$("showFav").onclick=()=>{showingFavorites=!showingFavorites;$("category").value="all";$("search").value="";renderProducts();$("catalog").scrollIntoView()};
-$("openCart").onclick=()=>$("drawer").classList.add("open");
-$("closeCart").onclick=()=>$("drawer").classList.remove("open");
-$("checkout").addEventListener("submit",e=>{
-e.preventDefault();
-if(!cart.length){$("orderMsg").textContent="زيد منتج للسلة قبل تحضير الطلب.";return}
-const f=new FormData(e.target),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
-$("orderMsg").textContent=`ملخص تجريبي: ${f.get("customer")}، ${f.get("city")}، المجموع ${total} DH، الدفع عند الاستلام. لم يتم إرسال الطلب فعلياً.`;
-});
-renderProducts();renderCart();
-let audio=null,osc=null,gain=null;
-$("play").onclick=async()=>{
-if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=.035;gain.connect(audio.destination)}
-await audio.resume();
-if(osc)return;
-osc=audio.createOscillator();osc.type="triangle";osc.frequency.value=196;osc.connect(gain);osc.start();$("disc").classList.add("on");
-};
-$("stop").onclick=()=>{if(osc){osc.stop();osc=null}$("disc").classList.remove("on")};
+
+function changeQuantity(n){
+  zerQty=Math.max(1,zerQty+n);
+  document.getElementById('zerQuantity').textContent=zerQty;
+}
+
+function addToZerCart(){
+  const size=document.getElementById('zerSize').value;
+  const color=document.getElementById('zerColor').value;
+
+  if(!size || !color){
+    alert('المرجو اختيار المقاس واللون');
+    return;
+  }
+
+  zerCart.push({
+    name:zerCurrentProduct.name,
+    price:zerCurrentProduct.price,
+    size,color,quantity:zerQty
+  });
+
+  updateZerCart();
+  closeZerModal();
+  alert('تمت إضافة المنتج إلى السلة');
+}
+
+function updateZerCart(){
+  const count=zerCart.reduce((s,p)=>s+p.quantity,0);
+  const badge=document.getElementById('cartCount');
+  if(badge) badge.textContent=count;
+
+  let total=0;
+  const box=document.getElementById('zerCartItems');
+  box.innerHTML='';
+
+  zerCart.forEach((p,i)=>{
+    total+=p.price*p.quantity;
+    const item=document.createElement('div');
+    item.className='zer-cart-item';
+    item.innerHTML=`
+      <strong>${p.name}</strong>
+      <p>المقاس: ${p.size} | اللون: ${p.color}</p>
+      <p>الكمية: ${p.quantity} | ${p.price*p.quantity} DH</p>
+      <button onclick="removeZerItem(${i})">حذف</button>
+    `;
+    box.appendChild(item);
+  });
+
+  document.getElementById('zerTotal').textContent=
+    'المجموع: '+total+' DH';
+}
+
+function removeZerItem(index){
+  zerCart.splice(index,1);
+  updateZerCart();
+}
+
+function openZerCart(){
+  updateZerCart();
+  document.getElementById('zerCart').classList.add('active');
+}
+
+function closeZerCart(){
+  document.getElementById('zerCart').classList.remove('active');
+}
+
+function checkoutZER(){
+  if(!zerCart.length){
+    alert('السلة فارغة');
+    return;
+  }
+
+  const total=zerCart.reduce(
+    (sum,p)=>sum+p.price*p.quantity,0
+  );
+
+  const order=zerCart.map(p=>
+    `${p.name} - ${p.size} - ${p.color} - الكمية ${p.quantity}`
+  ).join('\n');
+
+  const message=
+    'طلب جديد من ZER STORE\n'+order+
+    '\nالمجموع: '+total+' DH'+
+    '\nطريقة الدفع: عند الاستلام COD';
+
+  alert(
+    'تم تجهيز ملخص الطلب.\n'+
+    'لكن إرسال الطلب يحتاج ربط خدمة استقبال الطلبات.'
+  );
+
+  console.log(message);
+}
 </script>
-</body>
-</html>

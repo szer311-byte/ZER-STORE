@@ -1,275 +1,441 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#080808">  
+<title>ZER 😈 — Official Store</title>  
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">  
+<style>  
+:root {  
+  --bg:#080808;  
+  --panel:#121212;  
+  --red:#c8102e;  
+  --red2:#ed1737;  
+  --gold:#b99a55;  
+  --cream:#f2e8d5;  
+  --muted:#aaa19a;  
+}  
+*{box-sizing:border-box}  
+html{scroll-behavior:smooth}  
+body{  
+ margin:0;background:var(--bg);color:var(--cream);  
+ font-family:Amiri,Georgia,serif;overflow-x:hidden  
+}  
+body:before{  
+ content:"";position:fixed;inset:0;z-index:-1;  
+ background:  
+ radial-gradient(ellipse at 80% 8%,#4b0715,transparent 36%),  
+ radial-gradient(ellipse at 8% 70%,#26070c,transparent 42%),  
+ linear-gradient(135deg,#080808,#10090b 55%,#080808)  
+}  
+button,a,select{font:inherit}  
+button{cursor:pointer}  
+a{color:inherit;text-decoration:none}  
+.topline{  
+ height:3px;  
+ background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent)  
+}  
+header{  
+ position:sticky;top:0;z-index:20;  
+ background:#080808ed;backdrop-filter:blur(14px);  
+ border-bottom:1px solid #382027  
+}  
+.nav{  
+ max-width:1200px;margin:auto;padding:12px 20px;  
+ display:flex;align-items:center;justify-content:space-between;gap:16px  
+}  
+.logo{  
+ font-family:UnifrakturMaguntia,serif;color:var(--gold);  
+ font-size:36px;white-space:nowrap  
+}  
+.logo small{  
+ font:12px Amiri;color:#e8d8b4;display:block;  
+ text-align:center;letter-spacing:3px;margin-top:-8px  
+}  
+nav{display:flex;gap:22px;align-items:center;color:#ddd;font-size:17px}  
+nav a:hover{color:var(--gold)}  
+.navtools{display:flex;gap:8px;align-items:center}  
+.goldbtn,.iconbtn{  
+ border:1px solid var(--gold);  
+ background:linear-gradient(135deg,#3b2b12,#15100a);  
+ color:#f1d99e;border-radius:5px;padding:8px 13px  
+}  
+.lang{  
+ background:#171313;color:var(--cream);  
+ border:1px solid var(--gold);padding:7px;border-radius:4px  
+}  
+.hero{  
+ min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;  
+ align-items:center;gap:30px;max-width:1200px;  
+ margin:auto;padding:65px 22px  
+}  
+.eyebrow{color:var(--gold);letter-spacing:4px;font:12px Arial}  
+.hero h1{  
+ font:clamp(48px,8vw,90px) UnifrakturMaguntia,serif;  
+ line-height:1.05;margin:18px 0;color:#f3e8d3  
+}  
+.hero h1 span{color:var(--red2)}  
+.hero p{font-size:22px;line-height:1.8;color:#c8bdb5;max-width:590px}  
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}  
+.primary,.secondary{  
+ padding:12px 24px;border-radius:4px;display:inline-block;transition:.25s  
+}  
+.primary{  
+ background:linear-gradient(120deg,#a90825,#e21a37);  
+ color:white;border:1px solid #ed6678  
+}  
+.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}  
+.hero-art{  
+ height:420px;position:relative;border:1px solid #6b2938;  
+ border-radius:4px;overflow:hidden;  
+ background:linear-gradient(145deg,#250711,#080808 60%)  
+}  
+.hero-art:before{  
+ content:"";position:absolute;inset:0;  
+ background:linear-gradient(120deg,transparent 30%,#d10c2b55 31%,transparent 33%)  
+}  
+.hero-stamp{  
+ position:absolute;inset:0;display:flex;flex-direction:column;  
+ align-items:center;justify-content:center;text-align:center  
+}  
+.devil{font-size:90px}  
+.hero-stamp strong{  
+ font:clamp(55px,8vw,95px) UnifrakturMaguntia;color:var(--gold)  
+}  
+.hero-stamp span{letter-spacing:7px;color:#fff;font:12px Arial}  
+.section{max-width:1200px;margin:auto;padding:65px 22px}  
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:25px}  
+.section-head h2{font:38px UnifrakturMaguntia;color:var(--gold);margin:0}  
+.section-head p{color:var(--muted);margin:0}  
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}  
+.category{  
+ min-height:150px;padding:20px 12px;border:1px solid #522331;  
+ background:linear-gradient(145deg,#241017,#0d0b0b);  
+ display:flex;flex-direction:column;justify-content:end;transition:.25s  
+}  
+.category:hover{transform:translateY(-5px);border-color:var(--gold)}  
+.category b{font:25px UnifrakturMaguntia;color:var(--gold)}  
+.category span{color:#c9b9b5}  
+.season-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}  
+.season{  
+ padding:24px 14px;text-align:center;border:1px solid #4b2029;  
+ background:#110b0d;color:#e9d7c5  
+}  
+.season b{display:block;color:var(--red2);font-size:23px}  
+.feature-band{  
+ border-block:1px solid #4b2029;  
+ background:linear-gradient(90deg,#090909,#240812,#090909);  
+ padding:35px 20px;text-align:center  
+}  
+.feature-band h2{font:38px UnifrakturMaguntia;color:var(--gold);margin:0 0 8px}  
+.feature-band p{margin:0;color:#c9b9b5;font-size:18px}  
+.products-note{  
+ border:1px dashed #6a3944;padding:22px;text-align:center;  
+ color:#c9b9b5;background:#100c0d  
+}  
+.products-note strong{color:var(--gold)}  
+footer{  
+ border-top:1px solid #43212b;padding:25px;  
+ text-align:center;color:#938780  
+}  
+.music-dock{  
+ position:fixed;left:16px;bottom:16px;z-index:30;  
+ background:#100d0d;border:1px solid var(--gold);  
+ border-radius:9px;padding:10px 13px;  
+ display:flex;align-items:center;gap:10px  
+}  
+.music-disc{  
+ width:38px;height:38px;border-radius:50%;  
+ background:radial-gradient(circle,#d7bd7a 0 10%,#741027 12% 35%,#090909 38%);  
+ border:1px solid var(--gold);  
+ animation:spin 5s linear infinite;animation-play-state:paused  
+}  
+.music-disc.playing{animation-play-state:running}  
+@keyframes spin{to{transform:rotate(360deg)}}  
+.music-info b{display:block;color:var(--gold);font-size:14px}  
+.music-info small{color:#aaa}  
+.music-controls{display:flex;gap:5px}  
+.music-controls button{  
+ background:#211418;border:1px solid #65414a;  
+ color:#f3dfb1;border-radius:4px;padding:5px 9px  
+}  
+@media(max-width:800px){  
+ nav{display:none}  
+ .hero{grid-template-columns:1fr;padding-top:45px}  
+ .hero-art{height:280px}  
+ .category-grid{grid-template-columns:repeat(2,1fr)}  
+ .season-strip{grid-template-columns:repeat(2,1fr)}  
+ .section{padding:45px 16px}  
+ .music-dock{left:10px;bottom:10px}  
+}  
+</style>  
+</head>  
+<body>  
+<div class="topline"></div>  
+<header>  
+ <div class="nav">  
+  <a class="logo" href="#">ZER 😈<small>CASA • MOROCCO</small></a>  
+  <nav>  
+   <a href="#home" data-i="home">الرئيسية</a>  
+   <a href="#lines" data-i="lines">العائلات</a>  
+   <a href="#seasons" data-i="seasons">المواسم</a>  
+   <a href="#about" data-i="about">عن ZER</a>  
+  </nav>  
+  <div class="navtools">  
+   <select class="lang" id="language" aria-label="Language">  
+    <option value="ar">العربية</option>  
+    <option value="fr">Français</option>  
+    <option value="en">English</option>  
+   </select>  
+   <button class="goldbtn" onclick="document.querySelector('#lines').scrollIntoView()">اكتشف ZER</button>  
+  </div>  
+ </div>  
+</header>  
+<main>  
+<section class="hero" id="home">  
+ <div>  
+  <div class="eyebrow">MOROCCAN IDENTITY • GLOBAL ATTITUDE</div>  
+  <h1><span>ZER</span> — Wear Your<br>Dark Side.</h1>  
+  <p id="heroText">أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.</p>  
+  <div class="hero-actions">  
+   <a class="primary" href="#lines" id="discover">اكتشف المجموعات</a>  
+   <a class="secondary" href="#about" id="story">قصة ZER</a>  
+  </div>  
+ </div>  
+ <div class="hero-art">  
+  <div class="hero-stamp">  
+   <div class="devil">😈</div>  
+   <strong>ZER</strong>  
+   <span>MADE OF ATTITUDE</span>  
+  </div>  
+ </div>  
+</section>  <section class="section" id="lines">  
+ <div class="section-head">  
+  <div><h2 id="linesTitle">عائلات ZER</h2><p id="linesSub">خمس هويات، روح واحدة.</p></div>  
+ </div>  
+ <div class="category-grid">  
+  <div class="category"><b>ZER STREETWEAR</b><span data-ar="جرأة الشارع" data-fr="Audace urbaine" data-en="Street attitude">جرأة الشارع</span></div>  
+  <div class="category"><b>ZER SPORT</b><span data-ar="حركة بلا حدود" data-fr="Mouvement sans limites" data-en="Unlimited movement">حركة بلا حدود</span></div>  
+  <div class="category"><b>ZER LUXE</b><span data-ar="فخامة التفاصيل" data-fr="Luxe des détails" data-en="Luxury in details">فخامة التفاصيل</span></div>  
+  <div class="category"><b>ZER KIDS</b><span data-ar="ستايل للصغار" data-fr="Style pour enfants" data-en="Style for kids">ستايل للصغار</span></div>  
+  <div class="category"><b>ZER ACCESSORIES</b><span data-ar="اللمسة الأخيرة" data-fr="La touche finale" data-en="The finishing touch">اللمسة الأخيرة</span></div>  
+ </div>  
+</section>  <section class="section" id="seasons">  
+ <div class="section-head">  
+  <div><h2 id="seasonTitle">مجموعات المواسم</h2><p id="seasonSub">تصاميم كتواكب كل فصل.</p></div>  
+ </div>  
+ <div class="season-strip">  
+  <div class="season"><b>01 / SPRING</b><span data-ar="الربيع" data-fr="Printemps" data-en="Spring">الربيع</span></div>  
+  <div class="season"><b>02 / SUMMER</b><span data-ar="الصيف" data-fr="Été" data-en="Summer">الصيف</span></div>  
+  <div class="season"><b>03 / AUTUMN</b><span data-ar="الخريف" data-fr="Automne" data-en="Autumn">الخريف</span></div>  
+  <div class="season"><b>04 / WINTER</b><span data-ar="الشتاء" data-fr="Hiver" data-en="Winter">الشتاء</span></div>  
+ </div>  
+</section>  <div class="feature-band" id="about">  
+ <h2>ZER — Born in Morocco</h2>  
+ <p id="aboutText">هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.</p>  
+</div>  <section class="section">  
+ <div class="products-note">  
+  <strong id="catalogTitle">الكتالوغ والطلبات</strong><br>  
+  <span id="catalogText">الكتالوغ والمنتجات والسلة والطلبات ستضاف في المرحلة المقبلة.</span>  
+ </div>  
+</section>  
+</main>  
+<footer>© 2026 ZER 😈 — Casablanca, Morocco</footer>  
 
-<footer>ZER 😈 OFFICIAL STORE © 2026</footer>
-
-<div class="modal" id="productModal" onclick="outsideClose(event,'productModal')">
- <div class="modalbox">
-  <button class="close" onclick="closeModal('productModal')">×</button>
-  <div id="productDetail"></div>
- </div>
+<!-- ZER PART 2: MUSIC + LANGUAGE -->
+<div class="music-dock" id="musicDock">
+  <div class="music-disc" id="musicDisc"></div>
+  <div class="music-info">
+    <b>ZER ORIGINAL SOUND</b>
+    <small id="musicStatus">Music ready</small>
+  </div>
+  <div class="music-controls">
+    <button id="musicPlay" type="button">▶</button>
+    <button id="musicStop" type="button">■</button>
+  </div>
 </div>
-
-<div class="modal" id="cartModal" onclick="outsideClose(event,'cartModal')">
- <div class="modalbox">
-  <button class="close" onclick="closeModal('cartModal')">×</button>
-  <h2 style="color:var(--gold2)">سلة المشتريات</h2>
-  <div id="cartItems"></div>
-  <h3 id="cartTotal"></h3>
-  <button class="goldbtn" onclick="checkout()">إتمام الطلب عبر WhatsApp</button>
- </div>
-</div>
-
-<div class="modal" id="favModal" onclick="outsideClose(event,'favModal')">
- <div class="modalbox">
-  <button class="close" onclick="closeModal('favModal')">×</button>
-  <h2 style="color:var(--gold2)">المفضلة ♥</h2>
-  <div id="favItems"></div>
- </div>
-</div>
-
-<div id="toast"></div>
 
 <script>
-const photos=[
-'photo-1521572163474-6864f9cf17ab',
-'photo-1529139574466-a303027c1d8b',
-'photo-1551028719-00167b16eac5',
-'photo-1503342217505-b0a15ec3261c',
-'photo-1515886657613-9f3515b0c78f',
-'photo-1525507119028-ed4c629a60a3',
-'photo-1542291026-7eec264c27ff',
-'photo-1549298916-b41d501d3772',
-'photo-1523275335684-37898b6baf30',
-'photo-1526170375885-4d8ecf77b99f',
-'photo-1490481651871-ab68de25d43d',
-'photo-1551488831-00ddcb6c6bd3',
-'photo-1521369909029-2afed882baee',
-'photo-1584917865442-de89df76afd3',
-'photo-1553062407-98eeb64c6a62',
-'photo-1503341455253-b2e723bb3dbb',
-'photo-1519741497674-611481863552',
-'photo-1506629905607-d9c297d7b5c4',
-'photo-1543163521-1bf539c55dd2',
-'photo-1523398002811-999ca8dec234',
-'photo-1513519245088-0e12902e5a38',
-'photo-1600210492486-724fe5c67fb0',
-'photo-1600607687939-ce8a6c25118c',
-'photo-1616486338812-3dadae4b4ace',
-'photo-1600566753086-00f18fb6b3ea',
-'photo-1519238263530-99bdd11df2ea',
-'photo-1503919005314-30d93d07d823',
-'photo-1516627145497-ae6968895b74',
-'photo-1503454537195-1dcabb73ffb9'
+const translations = {
+  ar: {
+    home:"الرئيسية", lines:"العائلات", seasons:"المواسم", about:"عن ZER",
+    discoverBtn:"اكتشف ZER", heroText:"أناقة مغربية بروح عالمية. ستايل جريء، تفاصيل فاخرة، وهوية ما كتتشبه لحتى واحد.",
+    discover:"اكتشف المجموعات", story:"قصة ZER",
+    linesTitle:"عائلات ZER", linesSub:"خمس هويات، روح واحدة.",
+    seasonTitle:"مجموعات المواسم", seasonSub:"تصاميم كتواكب كل فصل.",
+    aboutText:"هوية مغربية. طموح عالمي. الفخامة فالتفاصيل، والقوة فالحضور.",
+    catalogTitle:"الكتالوغ والطلبات",
+    catalogText:"الكتالوغ والمنتجات والسلة والطلبات ستضاف في المرحلة المقبلة.",
+    music:"الموسيقى جاهزة", playing:"الموسيقى تعمل", stopped:"الموسيقى متوقفة"
+  },
+  fr: {
+    home:"Accueil", lines:"Collections", seasons:"Saisons", about:"À propos",
+    discoverBtn:"Découvrir ZER", heroText:"L'élégance marocaine avec une âme internationale. Un style audacieux, des détails raffinés et une identité unique.",
+    discover:"Découvrir les collections", story:"L'histoire de ZER",
+    linesTitle:"Les univers ZER", linesSub:"Cinq identités, un seul esprit.",
+    seasonTitle:"Collections saisonnières", seasonSub:"Des créations pour chaque saison.",
+    aboutText:"Une identité marocaine. Une ambition mondiale. Le luxe dans les détails, la force dans la présence.",
+    catalogTitle:"Catalogue et commandes",
+    catalogText:"Le catalogue, les produits, le panier et les commandes seront ajoutés dans la prochaine étape.",
+    music:"Musique prête", playing:"Musique en cours", stopped:"Musique arrêtée"
+  },
+  en: {
+    home:"Home", lines:"Collections", seasons:"Seasons", about:"About ZER",
+    discoverBtn:"Discover ZER", heroText:"Moroccan elegance with a global spirit. Bold style, refined details and a truly unique identity.",
+    discover:"Discover collections", story:"The ZER story",
+    linesTitle:"ZER Collections", linesSub:"Five identities, one spirit.",
+    seasonTitle:"Seasonal Collections", seasonSub:"Designs for every season.",
+    aboutText:"Moroccan identity. Global ambition. Luxury in the details, strength in the presence.",
+    catalogTitle:"Catalogue & Orders",
+    catalogText:"The catalogue, products, shopping cart and orders will be added in the next stage.",
+    music:"Music ready", playing:"Music playing", stopped:"Music stopped"
+  }
+};
+
+const languageSelect = document.getElementById("language");
+
+function setLanguage(lang) {
+  const t = translations[lang] || translations.ar;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const key = el.dataset.i;
+    if (t[key]) el.textContent = t[key];
+  });
+
+  document.querySelectorAll("[data-" + lang + "]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
+
+  const ids = {
+    heroText:"heroText",
+    discover:"discover",
+    story:"story",
+    linesTitle:"linesTitle",
+    linesSub:"linesSub",
+    seasonTitle:"seasonTitle",
+    seasonSub:"seasonSub",
+    aboutText:"aboutText",
+    catalogTitle:"catalogTitle",
+    catalogText:"catalogText"
+  };
+
+  Object.entries(ids).forEach(([key,id]) => {
+    const el = document.getElementById(id);
+    if (el && t[key]) el.textContent = t[key];
+  });
+
+  const discoverButton = document.querySelector(".navtools .goldbtn");
+  if (discoverButton) discoverButton.textContent = t.discoverBtn;
+
+  document.getElementById("musicStatus").textContent = t.music;
+}
+
+languageSelect.addEventListener("change", e => {
+  setLanguage(e.target.value);
+});
+
+setLanguage("ar");
+
+/* Original ZER music generated locally */
+let audioContext = null;
+let masterGain = null;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+  196, 246.94, 293.66, 246.94,
+  220, 261.63, 329.63, 261.63,
+  196, 246.94, 293.66, 392,
+  329.63, 293.66, 246.94, 220
 ];
 
-const products=[
-['men','ZER Classic Tee',199,'summer',0,['S','M','L','XL']],
-['men','Oversize Black',249,'summer',1,['S','M','L','XL']],
-['men','Black Hoodie',349,'winter',2,['S','M','L','XL']],
-['men','Urban Jacket',499,'autumn',3,['M','L','XL']],
-['men','Street Style',279,'spring',4,['S','M','L','XL']],
-['men','ZER Sneakers',499,'summer',6,['40','41','42','43','44']],
-['men','Royal Sweatshirt',329,'winter',19,['S','M','L','XL']],
-['men','Urban Cargo',299,'autumn',15,['S','M','L','XL']],
+function playNote() {
+  if (!audioContext || !masterGain) return;
 
-['women','ZER Women Tee',189,'summer',9,['S','M','L','XL']],
-['women','Elegant Street',299,'spring',10,['S','M','L']],
-['women','Red Jacket',449,'autumn',11,['S','M','L']],
-['women','Winter Hoodie',329,'winter',5,['S','M','L','XL']],
-['women','ZER Sneakers',459,'summer',7,['36','37','38','39','40']],
-['women','Royal Bag',279,'spring',13,['مقاس واحد']],
-['women','Dark Glasses',149,'summer',12,['مقاس واحد']],
-['women','Premium Outfit',399,'winter',14,['S','M','L']],
+  const frequency = melody[noteIndex % melody.length];
+  noteIndex++;
 
-['decor','ZER Wall Art',199,'spring',20,['قطعة واحدة']],
-['decor','Luxury Vase',249,'summer',21,['قطعة واحدة']],
-['decor','Modern Lamp',299,'autumn',22,['قطعة واحدة']],
-['decor','Golden Decor',179,'winter',23,['قطعة واحدة']],
-['decor','Home Sculpture',349,'spring',24,['قطعة واحدة']],
-['decor','ZER Cushion',129,'summer',25,['قطعة واحدة']],
-['decor','Decor Edition',229,'autumn',26,['قطعة واحدة']],
+  const oscillator = audioContext.createOscillator();
+  const volume = audioContext.createGain();
 
-['children','Kids ZER Tee',129,'summer',27,['2-4','4-6','6-8','8-10']],
-['children','Kids Hoodie',199,'winter',28,['2-4','4-6','6-8','8-10']],
-['children','Kids Street Set',249,'spring',29,['2-4','4-6','6-8','8-10']],
-['children','Kids Sneakers',229,'summer',6,['25','26','27','28','29']],
-['children','Kids Jacket',279,'autumn',3,['2-4','4-6','6-8','8-10']],
-['children','Kids Winter Set',299,'winter',5,['2-4','4-6','6-8','8-10']],
-['children','Kids Cap',89,'summer',12,['مقاس واحد']]
-].map((p,i)=>({
- id:i,dept:p[0],name:p[1],price:p[2],
- season:p[3],image:p[4],sizes:p[5]
-}));
+  oscillator.type = "triangle";
+  oscillator.frequency.value = frequency;
 
-let season='all';
-let cart=[];
-let favorites=[];
+  volume.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  volume.gain.exponentialRampToValueAtTime(
+    0.07, audioContext.currentTime + 0.08
+  );
+  volume.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 0.7
+  );
 
-try{cart=JSON.parse(localStorage.getItem('zerCart')||'[]')}catch(e){}
-try{favorites=JSON.parse(localStorage.getItem('zerFavorites')||'[]')}catch(e){}
+  oscillator.connect(volume);
+  volume.connect(masterGain);
 
-function photo(p){
- return 'https://images.unsplash.com/'+photos[p.image]+'?auto=format&fit=crop&w=500&q=85';
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.75);
 }
-function save(){
- try{
-  localStorage.setItem('zerCart',JSON.stringify(cart));
-  localStorage.setItem('zerFavorites',JSON.stringify(favorites));
- }catch(e){}
- updateCounts();
-}
-function updateCounts(){
- document.getElementById('cartCount').textContent=cart.reduce((s,p)=>s+p.qty,0);
- document.getElementById('favCount').textContent=favorites.length;
-}
-function toast(msg){
- const el=document.getElementById('toast');
- el.textContent=msg;el.style.display='block';
- setTimeout(()=>el.style.display='none',2200);
-}
-function setSeason(value,btn){
- season=value;
- document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');render();
-}
-function render(){
- const search=document.getElementById('search').value.trim().toLowerCase();
- const sort=document.getElementById('sort').value;
- ['men','women','decor','children'].forEach(dept=>{
-  let list=products.filter(p=>p.dept===dept&&
-   (season==='all'||p.season===season)&&
-   p.name.toLowerCase().includes(search));
-  if(sort==='low')list.sort((a,b)=>a.price-b.price);
-  if(sort==='high')list.sort((a,b)=>b.price-a.price);
-  const shelf=document.getElementById(dept+'Shelf');
-  shelf.innerHTML=list.length?list.map(p=>`
-   <article class="product">
-    <div class="pic" role="button" tabindex="0"
-     onclick="showProduct(${p.id})"
-     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showProduct(${p.id})}">
-     <img src="${photo(p)}" alt="${p.name}" loading="lazy"
-      onerror="this.src='https://placehold.co/500x600/171313/D8BD7A?text=ZER'">
-     <span class="tag">ZER</span>
-    </div>
-    <div class="pinfo">
-     <h4>${p.name}</h4>
-     <div class="price">${p.price} DH</div>
-     <div class="actions">
-      <button class="goldbtn" onclick="quickAdd(${p.id})">أضف للسلة</button>
-      <button class="ghost" onclick="toggleFavorite(${p.id})">♥</button>
-     </div>
-    </div>
-   </article>`).join(''):'<p class="empty">لا توجد منتجات في هذا القسم بهذا الاختيار.</p>';
- });
-}
-function showProduct(id){
- const p=products[id];
- document.getElementById('productDetail').innerHTML=`
- <div class="detail">
-  <img src="${photo(p)}" alt="${p.name}" onerror="this.src='https://placehold.co/500x600/171313/D8BD7A?text=ZER'">
-  <div>
-   <h2>${p.name}</h2>
-   <h3 class="price">${p.price} DH</h3>
-   <p>منتج من مجموعة ZER. اختار المقاس المناسب قبل الإضافة للسلة.</p>
-   <label>المقاس</label>
-   <select id="productSize">${p.sizes.map(s=>`<option>${s}</option>`).join('')}</select>
-   <button class="goldbtn" style="width:100%;margin-top:12px" onclick="addToCart(${id})">أضف إلى السلة</button>
-   <button class="ghost" style="width:100%;margin-top:8px" onclick="toggleFavorite(${id})">أضف للمفضلة ♥</button>
-  </div>
- </div>`;
- document.getElementById('productModal').classList.add('show');
-}
-function quickAdd(id){
- const p=products[id];
- addItem(p,p.sizes[0]);
-}
-function addToCart(id){
- const p=products[id];
- const size=document.getElementById('productSize').value;
- addItem(p,size);
- closeModal('productModal');
-}
-function addItem(p,size){
- const existing=cart.find(x=>x.id===p.id&&x.size===size);
- if(existing)existing.qty++;
- else cart.push({id:p.id,size,qty:1});
- save();toast('تزاد المنتج للسلة');
-}
-function toggleFavorite(id){
- const i=favorites.indexOf(id);
- if(i>=0)favorites.splice(i,1);
- else favorites.push(id);
- save();toast(i>=0?'تحيد من المفضلة':'تزاد للمفضلة');
-}
-function openCart(){
- renderCart();
- document.getElementById('cartModal').classList.add('show');
-}
-function renderCart(){
- const box=document.getElementById('cartItems');
- if(!cart.length){box.innerHTML='<p>السلة فارغة حالياً.</p>';document.getElementById('cartTotal').textContent='المجموع: 0 DH';return}
- box.innerHTML=cart.map((item,i)=>{
-  const p=products[item.id];
-  return `<div class="cartrow">
-   <div><b>${p.name}</b><br><small>${item.size} — ${p.price} DH</small></div>
-   <div class="qty">
-    <button onclick="changeQty(${i},-1)">−</button>
-    ${item.qty}
-    <button onclick="changeQty(${i},1)">+</button>
-    <button onclick="removeCart(${i})">حذف</button>
-   </div>
-  </div>`;
- }).join('');
- const total=cart.reduce((s,item)=>s+products[item.id].price*item.qty,0);
- document.getElementById('cartTotal').textContent='المجموع: '+total+' DH';
-}
-function changeQty(i,n){
- cart[i].qty+=n;
- if(cart[i].qty<=0)cart.splice(i,1);
- save();renderCart();
-}
-function removeCart(i){cart.splice(i,1);save();renderCart()}
-function showFavorites(){
- const box=document.getElementById('favItems');
- const list=favorites.map(id=>products[id]);
- box.innerHTML=list.length?list.map(p=>`
- <div class="cartrow">
-  <span>${p.name} — ${p.price} DH</span>
-  <button onclick="showProduct(${p.id});closeModal('favModal')">عرض المنتج</button>
- </div>`).join(''):'<p>مازال ما ضفتي حتى منتج للمفضلة.</p>';
- document.getElementById('favModal').classList.add('show');
-}
-function checkout(){
- if(!cart.length){toast('السلة فارغة');return}
- let message='السلام عليكم، بغيت نأكد هاد الطلب من ZER:%0A';
- cart.forEach(item=>{
-  const p=products[item.id];
-  message+=`%0A${p.name} | المقاس: ${item.size} | الكمية: ${item.qty} | ${p.price*item.qty} DH`;
- });
- const total=cart.reduce((s,item)=>s+products[item.id].price*item.qty,0);
- message+=`%0Aالمجموع: ${total} DH`;
- window.open('https://wa.me/?text='+message,'_blank');
-}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
 
-document.getElementById('audioFile').addEventListener('change',function(){
- const file=this.files[0];
- if(!file)return;
- const player=document.getElementById('player');
- if(player.dataset.url)URL.revokeObjectURL(player.dataset.url);
- const url=URL.createObjectURL(file);
- player.dataset.url=url;
- player.src=url;player.play().catch(()=>{});
+async function startMusic() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioContext.createGain();
+    masterGain.gain.value = 0.55;
+    masterGain.connect(audioContext.destination);
+  }
+
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
+  if (musicTimer) return;
+
+  playNote();
+  musicTimer = setInterval(playNote, 650);
+
+  document.getElementById("musicDisc").classList.add("playing");
+  document.getElementById("musicStatus").textContent =
+    translations[languageSelect.value].playing;
+
+  document.getElementById("musicPlay").textContent = "Ⅱ";
+}
+
+function stopMusic() {
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+
+  if (masterGain && audioContext) {
+    masterGain.gain.setTargetAtTime(
+      0, audioContext.currentTime, 0.08
+    );
+  }
+
+  document.getElementById("musicDisc").classList.remove("playing");
+  document.getElementById("musicStatus").textContent =
+    translations[languageSelect.value].stopped;
+
+  document.getElementById("musicPlay").textContent = "▶";
+}
+
+document.getElementById("musicPlay").addEventListener("click", async () => {
+  if (musicTimer) {
+    stopMusic();
+  } else {
+    if (masterGain && audioContext) {
+      masterGain.gain.setTargetAtTime(
+        0.55, audioContext.currentTime, 0.08
+      );
+    }
+    await startMusic();
+  }
 });
 
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
- }
-});
-
-updateCounts();
-render();
+document.getElementById("musicStop").addEventListener("click", stopMusic);
 </script>
+
 </body>
 </html>

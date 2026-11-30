@@ -44,4 +44,372 @@
     .hero p{font-size:19px;color:#e5dac8;margin:12px auto 28px;max-width:620px}
     .gold-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 30px;border:1px solid #ead29b;background:linear-gradient(135deg,#dfc17d,#987641);color:#090909;font-weight:bold;transition:transform .2s,filter .2s}
     .gold-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .section{padding:68px 5%;max
+    .section{padding:68px 5%;max-width:1440px;margin:auto}
+    .section-heading{text-align:center;margin:0 auto 32px}
+    .section-heading h2{font-family:'UnifrakturMaguntia',cursive;font-size:clamp(34px,5vw,48px);color:var(--gold2);margin:0 0 4px}
+    .section-heading p{color:var(--muted);margin:0;font-size:17px}
+    .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+    .category-card{min-height:195px;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:18px 10px;border:1px solid var(--line);background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=650&q=75') center/cover;transition:transform .2s,border-color .2s}
+    .category-card:nth-child(2){background-position:35% center}.category-card:nth-child(3){background-position:70% center}.category-card:nth-child(4){background-position:20% center}.category-card:nth-child(5){background-position:85% center}
+    .category-card:hover,.category-card:focus-visible{transform:translateY(-4px);border-color:var(--gold2)}
+    .category-card strong{font-size:24px;color:#fff;text-shadow:0 2px 8px #000}
+    .season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .season-card{padding:26px 12px;text-align:center;border:1px solid rgba(151,13,32,.65);background:linear-gradient(145deg,#1a090c,#0d0b0a);color:var(--gold2);font-size:22px;transition:.2s}
+    .season-card:hover,.season-card:focus-visible{border-color:var(--gold2);background:#250b10}
+    .season-card small{display:block;color:var(--muted);font-size:14px}
+    .product-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px;flex-wrap:wrap}
+    .search-box{flex:1 1 240px;max-width:440px}
+    .search-box input{width:100%;min-height:45px;background:#100e0d;border:1px solid var(--line);color:var(--cream);padding:9px 14px;outline:none}
+    .search-box input:focus{border-color:var(--gold2)}
+    .filter-note{color:var(--muted);font-size:14px}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+    .product-card{position:relative;min-width:0;padding:10px;background:linear-gradient(155deg,#151311,#0d0d0d);border:1px solid rgba(185,154,89,.22);transition:transform .2s,border-color .2s}
+    .product-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+    .product-image{width:100%;aspect-ratio:3/4;object-fit:cover;background:#211b17}
+    .favorite-btn{position:absolute;top:17px;left:17px;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.72);color:white;font-size:20px}
+    .favorite-btn[aria-pressed="true"]{color:#ff5368;border-color:#ff5368}
+    .product-info{padding:9px 3px 3px}
+    .product-info h3{font-size:20px;margin:0;color:#f5ead7}
+    .product-tag{color:var(--muted);font-size:14px}
+    .price{color:var(--gold2);font-size:21px;margin:2px 0 10px}
+    .product-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .product-actions .gold-btn{width:100%;min-height:42px;padding:7px 10px}
+    .quick-view{min-width:43px;border:1px solid var(--line);background:#17110e;color:var(--gold2)}
+    .empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+    .benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .benefit{padding:26px 15px;text-align:center;border:1px solid var(--line);background:linear-gradient(145deg,#17110e,#0c0c0c)}
+    .benefit h3{color:var(--gold2);font-size:23px;margin:0 0 4px}
+    .benefit p{margin:0;color:var(--muted)}
+    .music-panel{margin:0 5% 45px;padding:22px;text-align:center;background:linear-gradient(110deg,#19080c,#100d0b);border:1px solid var(--line)}
+    .music-panel h2{margin:0;color:var(--gold2);font-family:'UnifrakturMaguntia',cursive;font-size:30px}
+    .music-panel p{margin:5px 0;color:var(--muted)}
+    footer{padding:36px 5% 100px;text-align:center;background:#050505;border-top:1px solid var(--line);color:var(--muted)}
+    footer .logo{font-size:37px}
+    .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px 0}
+    .footer-links a:hover{color:var(--gold2)}
+    .mobile-nav{display:none}
+    .overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:14px}
+    .overlay.active{display:flex}
+    .dialog{position:relative;width:min(470px,100%);max-height:90vh;overflow:auto;background:#15110e;border:1px solid var(--gold);padding:24px;box-shadow:var(--shadow)}
+    .dialog h2{color:var(--gold2);margin:0 0 8px}
+    .dialog label{display:block;margin:12px 0 5px}
+    .dialog select,.dialog input{width:100%;min-height:45px;background:#080808;color:white;border:1px solid #80653d;padding:9px 12px}
+    .dialog-actions{display:grid;gap:9px;margin-top:16px}
+    .dialog button{min-height:43px}
+    .plain-btn{background:#760d1c;color:white;border:0;padding:9px 16px}
+    .close-btn{position:absolute;top:10px;left:10px;background:transparent;color:var(--gold2);border:1px solid var(--line);width:36px;height:36px;font-size:20px}
+    .cart-row{padding:12px 0;border-bottom:1px solid var(--line)}
+    .cart-row strong{color:var(--cream)}
+    .cart-row p{margin:2px 0;color:var(--muted)}
+    .cart-row button{margin-top:7px;background:#4a0b14;color:white;border:0;padding:5px 12px}
+    .cart-total{font-size:22px;color:var(--gold2);margin:16px 0}
+    .notice{color:var(--muted);font-size:14px;margin-top:12px}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:500px}}
+    @media(max-width:620px){
+      html{scroll-padding-top:84px}.topbar{font-size:12px}
+      .header-inner{padding:9px 4%}.logo{font-size:31px}
+      .header-actions{gap:6px}.icon-btn{min-width:40px;min-height:39px;padding:5px 9px}
+      .main-nav{justify-content:flex-start;overflow-x:auto;gap:19px;padding:9px 5%;scrollbar-width:none}.main-nav::-webkit-scrollbar{display:none}
+      .main-nav a{font-size:15px}
+      .hero{min-height:450px;padding:65px 18px;background-position:58% center}
+      .hero p{font-size:17px}.section{padding:48px 5%}
+      .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .category-card{min-height:155px}.category-card strong{font-size:21px}
+      .season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .product-grid{gap:10px}.product-card{padding:7px}.product-info h3{font-size:17px}
+      .price{font-size:18px}.product-actions{grid-template-columns:1fr}
+      .quick-view{min-height:37px}
+      .benefits{grid-template-columns:1fr}
+      .music-panel{margin:0 5% 32px}
+      .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;justify-content:space-around;gap:4px;padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:rgba(8,8,8,.97);border-top:1px solid var(--gold);backdrop-filter:blur(10px)}
+      .mobile-nav a,.mobile-nav button{font-size:13px;color:var(--gold2);background:none;border:0;padding:3px 5px}
+      footer{padding-bottom:95px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+  <div class="topbar">ZER 😈 — الأناقة تبدأ من هنا | التوصيل لجميع مدن المغرب</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#home" aria-label="ZERO MEDIA الصفحة الرئيسية">ZER 😈</a>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="favoritesOpen" aria-label="عرض المفضلة">♡ <span class="count" id="favoriteCount">0</span></button>
+        <button class="icon-btn" type="button" id="cartOpen" aria-label="فتح السلة">🛍 <span class="count" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a><a href="#categories">المجموعات</a><a href="#products">المنتجات</a><a href="#seasons">المواسم</a><a href="#about">عن ZER</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-kicker">ZERO MEDIA · OFFICIAL STORE</div>
+        <h1 id="hero-title">ZERO MEDIA</h1>
+        <h2>أناقة لا تشبه أحداً</h2>
+        <p>اكتشف عالماً من الأزياء العصرية والفخامة مع ZER — أسلوبك، هويتك، حضورك.</p>
+        <a class="gold-btn" href="#products">اكتشف المجموعة</a>
+      </div>
+    </section>
+
+    <section class="music-panel" aria-label="ZERO MUSIC">
+      <h2>ZERO MUSIC</h2>
+      <p>الموسيقى المغربية — قريباً. سيتم تفعيل المشغل عند إضافة ملف صوتي مرخّص إلى الموقع.</p>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading"><h2>مجموعات ZER</h2><p>اختَر أسلوبك الخاص</p></div>
+      <div class="category-grid">
+        <a class="category-card" href="#products" data-filter-link="men"><strong>رجال</strong></a>
+        <a class="category-card" href="#products" data-filter-link="women"><strong>نساء</strong></a>
+        <a class="category-card" href="#products" data-filter-link="kids"><strong>أطفال</strong></a>
+        <a class="category-card" href="#products" data-filter-link="accessories"><strong>حقائب ومحافظ</strong></a>
+        <a class="category-card" href="#products" data-filter-link="accessories"><strong>قبعات</strong></a>
+      </div>
+    </section>
+
+    <section class="section" id="seasons">
+      <div class="section-heading"><h2>مجموعات المواسم</h2><p>أناقة لكل فصل</p></div>
+      <div class="season-grid">
+        <a class="season-card" href="#products" data-season-link="spring">مجموعة الربيع<small>SPRING COLLECTION</small></a>
+        <a class="season-card" href="#products" data-season-link="summer">مجموعة الصيف<small>SUMMER COLLECTION</small></a>
+        <a class="season-card" href="#products" data-season-link="autumn">مجموعة الخريف<small>AUTUMN COLLECTION</small></a>
+        <a class="season-card" href="#products" data-season-link="winter">مجموعة الشتاء<small>WINTER COLLECTION</small></a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading"><h2>اختيارات ZER</h2><p>اكتشف أحدث المنتجات</p></div>
+      <div class="product-tools">
+        <label class="search-box"><span class="visually-hidden">ابحث عن منتج</span><input id="productSearch" type="search" placeholder="ابحث عن منتج..." autocomplete="off"></label>
+        <span class="filter-note" id="filterStatus" aria-live="polite">جميع المنتجات</span>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-id="urban" data-category="men women" data-season="autumn winter">
+          <button class="favorite-btn" type="button" aria-label="أضف Urban Collection إلى المفضلة" aria-pressed="false">♡</button>
+          <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=650&q=78" alt="إطلالة أزياء Urban Collection" width="650" height="867" loading="eager" decoding="async">
+          <div class="product-info"><h3>Urban Collection</h3><div class="product-tag">Streetwear · ملابس</div><p class="price">299 DH</p><div class="product-actions"><button class="gold-btn buy-btn" type="button" data-name="Urban Collection" data-price="299">اختيار المنتج</button><button class="quick-view buy-btn" type="button" data-name="Urban Collection" data-price="299" aria-label="تفاصيل Urban Collection">التفاصيل</button></div></div>
+        </article>
+        <article class="product-card" data-id="sport" data-category="men women kids" data-season="spring summer">
+          <button class="favorite-btn" type="button" aria-label="أضف Sport Edition إلى المفضلة" aria-pressed="false">♡</button>
+          <img class="product-image" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=650&q=78" alt="حذاء رياضي Sport Edition" width="650" height="867" loading="lazy" decoding="async">
+          <div class="product-info"><h3>Sport Edition</h3><div class="product-tag">Sport · أحذية</div><p class="price">399 DH</p><div class="product-actions"><button class="gold-btn buy-btn" type="button" data-name="Sport Edition" data-price="399">اختيار المنتج</button><button class="quick-view buy-btn" type="button" data-name="Sport Edition" data-price="399" aria-label="تفاصيل Sport Edition">التفاصيل</button></div></div>
+        </article>
+        <article class="product-card" data-id="bag" data-category="women accessories" data-season="spring summer">
+          <button class="favorite-btn" type="button" aria-label="أضف Luxury Bag إلى المفضلة" aria-pressed="false">♡</button>
+          <img class="product-image" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=650&q=78" alt="حقيبة Luxury Bag" width="650" height="867" loading="lazy" decoding="async">
+          <div class="product-info"><h3>Luxury Bag</h3><div class="product-tag">Luxury · حقائب</div><p class="price">249 DH</p><div class="product-actions"><button class="gold-btn buy-btn" type="button" data-name="Luxury Bag" data-price="249">اختيار المنتج</button><button class="quick-view buy-btn" type="button" data-name="Luxury Bag" data-price="249" aria-label="تفاصيل Luxury Bag">التفاصيل</button></div></div>
+        </article>
+        <article class="product-card" data-id="cap" data-category="men women kids accessories" data-season="spring summer">
+          <button class="favorite-btn" type="button" aria-label="أضف ZER Cap إلى المفضلة" aria-pressed="false">♡</button>
+          <img class="product-image" src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=650&q=78" alt="قبعة ZER Cap" width="650" height="867" loading="lazy" decoding="async">
+          <div class="product-info"><h3>ZER Cap</h3><div class="product-tag">Accessories · قبعات</div><p class="price">129 DH</p><div class="product-actions"><button class="gold-btn buy-btn" type="button" data-name="ZER Cap" data-price="129">اختيار المنتج</button><button class="quick-view buy-btn" type="button" data-name="ZER Cap" data-price="129" aria-label="تفاصيل ZER Cap">التفاصيل</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading"><h2>عالم ZER</h2><p>تجربة تسوق بهوية مغربية عصرية</p></div>
+      <div class="benefits">
+        <div class="benefit"><h3>التوصيل</h3><p>التوصيل إلى جميع مدن المغرب</p></div>
+        <div class="benefit"><h3>الدفع</h3><p>الدفع عند الاستلام COD</p></div>
+        <div class="benefit"><h3>نقاط الوفاء</h3><p>كل 7 دراهم = نقطة واحدة</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="logo" href="#home">ZER 😈</a>
+    <p>ZERO MEDIA — Official Store</p>
+    <div class="footer-links"><a href="#home">الرئيسية</a><a href="#categories">المجموعات</a><a href="#products">المنتجات</a><a href="#seasons">المواسم</a><a href="#about">عن ZER</a></div>
+    <p>© 2026 ZER. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="التنقل السريع">
+    <a href="#home">الرئيسية</a><a href="#categories">المجموعات</a><a href="#products">المنتجات</a><button type="button" id="mobileCartOpen">السلة</button><a href="#about">عن ZER</a>
+  </nav>
+
+  <div class="overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="dialog">
+      <button class="close-btn" type="button" data-close="productModal" aria-label="إغلاق">×</button>
+      <h2 id="modalProductName">منتج ZER</h2><p id="modalProductPrice" class="price"></p>
+      <label for="productSize">اختر المقاس</label>
+      <select id="productSize"><option value="">اختر المقاس</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>مقاس موحد</option></select>
+      <label for="productColor">اختر اللون</label>
+      <select id="productColor"><option value="">اختر اللون</option><option>أسود</option><option>أحمر</option><option>أبيض</option><option>ذهبي</option></select>
+      <label for="productQty">الكمية</label>
+      <input id="productQty" type="number" min="1" max="20" value="1" inputmode="numeric">
+      <div class="dialog-actions"><button class="gold-btn" type="button" id="addToCart">أضف إلى السلة</button><button class="plain-btn" type="button" data-close="productModal">إغلاق</button></div>
+      <p class="notice">اختَر المقاس واللون قبل إضافة المنتج إلى السلة.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="dialog">
+      <button class="close-btn" type="button" data-close="cartModal" aria-label="إغلاق">×</button>
+      <h2 id="cartTitle">سلة ZER</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">المجموع: 0 DH</div>
+      <button class="gold-btn" type="button" id="checkoutButton" style="width:100%">تأكيد الطلب COD</button>
+      <button class="plain-btn" type="button" data-close="cartModal" style="width:100%;margin-top:9px">متابعة التسوق</button>
+      <p class="notice">السلة محفوظة على هذا الجهاز. إرسال الطلب غير مفعّل بعد ويحتاج ربط خدمة استقبال الطلبات.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
+    <div class="dialog">
+      <button class="close-btn" type="button" data-close="favoritesModal" aria-label="إغلاق">×</button>
+      <h2 id="favoritesTitle">مفضلة ZER</h2>
+      <div id="favoriteItems"></div>
+      <button class="plain-btn" type="button" data-close="favoritesModal" style="width:100%;margin-top:14px">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+      const $ = (selector, root=document) => root.querySelector(selector);
+      const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+      const readStore = (key, fallback) => {
+        try { const value = JSON.parse(localStorage.getItem(key)); return value === null ? fallback : value; }
+        catch(error) { return fallback; }
+      };
+      let cart = readStore("zer-cart-v2", []);
+      let favorites = readStore("zer-favorites-v2", []);
+      let currentProduct = null;
+      const productModal = $("#productModal");
+      const cartModal = $("#cartModal");
+      const favoritesModal = $("#favoritesModal");
+
+      function saveState(){
+        try {
+          localStorage.setItem("zer-cart-v2", JSON.stringify(cart));
+          localStorage.setItem("zer-favorites-v2", JSON.stringify(favorites));
+        } catch(error) { console.warn("تعذر حفظ بيانات المتجر على هذا الجهاز", error); }
+      }
+      function openModal(modal){
+        $$(".overlay.active").forEach(item => item.classList.remove("active"));
+        modal.classList.add("active");
+        document.body.classList.add("modal-open");
+        const close = $(".close-btn", modal);
+        if(close) close.focus();
+      }
+      function closeModal(modal){
+        modal.classList.remove("active");
+        if(!$(".overlay.active")) document.body.classList.remove("modal-open");
+      }
+      $$("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(document.getElementById(button.dataset.close))));
+      $$(".overlay").forEach(overlay => overlay.addEventListener("click", event => {
+        if(event.target === overlay) closeModal(overlay);
+      }));
+      document.addEventListener("keydown", event => {
+        if(event.key === "Escape") $$(".overlay.active").forEach(closeModal);
+      });
+      function updateCounts(){
+        $("#cartCount").textContent = cart.reduce((sum,item) => sum + item.quantity, 0);
+        $("#favoriteCount").textContent = favorites.length;
+        $$(".favorite-btn").forEach(button => {
+          const card = button.closest(".product-card");
+          const active = favorites.includes(card.dataset.id);
+          button.setAttribute("aria-pressed", String(active));
+          button.textContent = active ? "♥" : "♡";
+        });
+      }
+      function openProduct(name, price){
+        currentProduct = {name:name, price:Number(price)};
+        $("#modalProductName").textContent = name;
+        $("#modalProductPrice").textContent = Number(price) + " DH";
+        $("#productSize").value = "";
+        $("#productColor").value = "";
+        $("#productQty").value = "1";
+        openModal(productModal);
+      }
+      $$(".buy-btn").forEach(button => button.addEventListener("click", () => openProduct(button.dataset.name, button.dataset.price)));
+      $$(".favorite-btn").forEach(button => button.addEventListener("click", () => {
+        const id = button.closest(".product-card").dataset.id;
+        favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : favorites.concat(id);
+        saveState(); updateCounts();
+      }));
+
+      $("#addToCart").addEventListener("click", () => {
+        if(!currentProduct) return;
+        const size = $("#productSize").value;
+        const color = $("#productColor").value;
+        const quantity = Math.max(1, Math.min(20, Number.parseInt($("#productQty").value, 10) || 1));
+        if(!size || !color){ alert("المرجو اختيار المقاس واللون."); return; }
+        cart.push({name:currentProduct.name,price:currentProduct.price,size:size,color:color,quantity:quantity});
+        saveState(); updateCounts(); renderCart(); closeModal(productModal);
+      });
+      function renderCart(){
+        const box = $("#cartItems");
+        box.replaceChildren();
+        if(!cart.length){
+          const empty = document.createElement("p");
+          empty.className = "notice"; empty.textContent = "السلة فارغة حالياً."; box.appendChild(empty);
+        }
+        let total = 0;
+        cart.forEach((item,index) => {
+          total += item.price * item.quantity;
+          const row = document.createElement("div"); row.className = "cart-row";
+          const name = document.createElement("strong"); name.textContent = item.name;
+          const details = document.createElement("p"); details.textContent = "المقاس: " + item.size + " | اللون: " + item.color;
+          const amount = document.createElement("p"); amount.textContent = "الكمية: " + item.quantity + " | " + (item.price * item.quantity) + " DH";
+          const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "حذف";
+          remove.addEventListener("click", () => { cart.splice(index,1); saveState(); renderCart(); updateCounts(); });
+          row.append(name,details,amount,remove); box.appendChild(row);
+        });
+        $("#cartTotal").textContent = "المجموع: " + total + " DH";
+      }
+      function openCart(){ renderCart(); openModal(cartModal); }
+      $("#cartOpen").addEventListener("click", openCart);
+      $("#mobileCartOpen").addEventListener("click", openCart);
+      $("#favoritesOpen").addEventListener("click", () => {
+        const box = $("#favoriteItems"); box.replaceChildren();
+        const names = favorites.map(id => {
+          const card = $('.product-card[data-id="' + id + '"]');
+          return card ? $("h3",card).textContent : "";
+        }).filter(Boolean);
+        const content = document.createElement("p");
+        content.className = "notice";
+        content.textContent = names.length ? names.join(" · ") : "لم تضف أي منتج إلى المفضلة بعد.";
+        box.appendChild(content); openModal(favoritesModal);
+      });
+      $("#checkoutButton").addEventListener("click", () => {
+        if(!cart.length){ alert("السلة فارغة."); return; }
+        alert("السلة جاهزة، لكن إرسال الطلب غير مفعّل بعد. يلزم ربط نموذج أو خدمة استقبال الطلبات قبل استقبال طلبات الزبائن.");
+      });
+
+      const search = $("#productSearch");
+      const status = $("#filterStatus");
+      let activeCategory = "";
+      let activeSeason = "";
+      function filterProducts(){
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        $$(".product-card").forEach(card => {
+          const text = (card.textContent + " " + card.dataset.id).toLocaleLowerCase();
+          const categoryOK = !activeCategory || card.dataset.category.split(" ").includes(activeCategory);
+          const seasonOK = !activeSeason || card.dataset.season.split(" ").includes(activeSeason);
+          const show = categoryOK && seasonOK && text.includes(query);
+          card.hidden = !show;
+          if(show) visible++;
+        });
+        status.textContent = visible + " منتجات";
+      }
+      search.addEventListener("input", filterProducts);
+      $$("[data-filter-link]").forEach(link => link.addEventListener("click", () => {
+        activeCategory = link.dataset.filterLink; activeSeason = ""; search.value = ""; filterProducts();
+      }));
+      $$("[data-season-link]").forEach(link => link.addEventListener("click", () => {
+        activeSeason = link.dataset.seasonLink; activeCategory = ""; search.value = ""; filterProducts();
+      }));
+      updateCounts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
